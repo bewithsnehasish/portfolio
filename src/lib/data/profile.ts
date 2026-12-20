@@ -1,0 +1,163 @@
+// Everything about the person lives here, so pages never hardcode facts.
+
+export const site = {
+  name: "Snehasish Mandal",
+  shortName: "Snehasish",
+  role: "Software Development Engineer",
+  company: "Optmyzr",
+  location: "Hyderabad, India",
+  email: "mandalsneh97@gmail.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://snehonweb.tech",
+  description:
+    "Snehasish Mandal is a full-stack software engineer in Hyderabad, India. He builds web products with React, Next.js, TypeScript and C#/.NET, and works comfortably on Linux, Docker and CI/CD.",
+  keywords: [
+    "Snehasish Mandal",
+    "software engineer",
+    "full stack developer",
+    "React developer",
+    "Next.js developer",
+    "TypeScript",
+    "C# .NET",
+    "Hyderabad",
+    "India",
+    "Optmyzr",
+    "portfolio",
+  ],
+  github: "https://github.com/bewithsnehasish",
+  githubHandle: "bewithsnehasish",
+  linkedin: "https://www.linkedin.com/in/snehasishmandal-dev/",
+  x: "https://x.com/bewithsnehasish",
+  xHandle: "bewithsnehasish",
+};
+
+export type StackGroup = { label: string; items: string[] };
+
+export const stack: StackGroup[] = [
+  {
+    label: "Languages",
+    items: ["TypeScript", "JavaScript", "C#", "Python", "Java", "C++", "SQL"],
+  },
+  {
+    label: "Frontend",
+    items: ["React", "Next.js", "Tailwind CSS", "Redux Toolkit", "shadcn/ui"],
+  },
+  {
+    label: "Backend",
+    items: ["Node.js", "Express", ".NET", "REST APIs", "JWT"],
+  },
+  {
+    label: "Data",
+    items: ["PostgreSQL", "MongoDB", "Supabase", "SQL"],
+  },
+  {
+    label: "Tools",
+    items: [
+      "Docker",
+      "Git",
+      "GitHub Actions",
+      "CI/CD",
+      "AWS",
+      "Arch Linux",
+      "i3",
+      "Neovim",
+      "Windows 11",
+    ],
+  },
+];
+
+export const experience = [
+  {
+    role: "Software Development Engineer",
+    company: "Optmyzr",
+    kind: "Current",
+    location: "Hyderabad, India",
+    period: "Mar 2026 - present",
+    logo: "/logos/optmyzr.png",
+    points: [
+      "Work across a React, Redux and Material-UI frontend and a C#/.NET backend: fix production bugs wherever they sit and build features on the Google, Meta and Microsoft Ads APIs, including a competitor auction insights view.",
+      "Migrated a large React frontend from Webpack to Rspack, cutting CI build time by about 75% and build memory by about 70%.",
+      "Contributed to an AI assistant for ad managers.",
+    ],
+  },
+  {
+    role: "Software Engineer Intern",
+    company: "Lovely Professional University",
+    kind: "Internship",
+    logo: "/logos/lpu.png",
+    location: "Jalandhar, India",
+    period: "Aug 2025 - Mar 2026",
+    points: [
+      "Built the complete Next.js frontend of LPU Live (lpulive.lpu.in), a real-time chat app used by 40,000+ students and staff within a month of launch.",
+      "Deployed and ran it on bare-metal Linux servers with Docker, Nginx and self-hosted object storage.",
+    ],
+  },
+  {
+    role: "Freelance Web Developer",
+    company: "Grad Globe",
+    kind: "Freelance",
+    logo: "/logos/gradglobe.png",
+    location: "Remote",
+    period: "Jul 2025 - Jan 2026",
+    points: [
+      "Built and launched the full website for a study-abroad consultancy: Next.js frontend, Django backend, student registration flow, and the build and deploy pipeline.",
+      "Kept shipping features and fixes after launch as the client needed them.",
+    ],
+  },
+  {
+    role: "Technical Team Member",
+    company: "YouthVibe, LPU",
+    kind: "Part-time",
+    logo: "/logos/lpu.png",
+    location: "Phagwara, India",
+    period: "Jan 2024 - Jul 2025",
+    points: [
+      "Helped build and run the website for a university-wide capture the flag contest with 200+ participants, and monitored it live during the event.",
+      "Ran several technical events during the fest, including a DSA round.",
+    ],
+  },
+  {
+    role: "Organising Team",
+    company: "Concoction 2024 DYC",
+    kind: "Volunteer",
+    logo: "/logos/lpu.png",
+    location: "Lovely Professional University",
+    period: "2024",
+    points: ["Web development and problem solving for LPU's mega tech fest."],
+  },
+];
+
+export const education = {
+  school: "Lovely Professional University",
+  place: "Jalandhar, Punjab",
+  degree: "B.Tech, Computer Science and Engineering",
+  detail: "8.2 CGPA",
+  period: "2023 - 2027",
+};
+
+export const highlights = [
+  {
+    title: "Built LPU Live",
+    detail: "Campus platform used by 40,000+ students.",
+    kind: "product",
+  },
+  {
+    title: "Top 7 of 150 teams",
+    detail: "Byte-Bash Hackathon, Lovely Professional University.",
+    kind: "hackathon",
+  },
+  {
+    title: "CTF mentor & moderator",
+    detail: "Guided 200+ teams at a cybersecurity hackathon.",
+    kind: "community",
+  },
+  {
+    title: "First rank, regional debate",
+    detail: "Kendriya Vidyalaya Sangathan debate competition.",
+    kind: "award",
+  },
+  {
+    title: "Second runner-up, debate",
+    detail: "Department of Literature and Speaking Skills, LPU.",
+    kind: "award",
+  },
+];

@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { site } from "@/lib/data/profile";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { SoundToggle } from "@/components/layout/sound-toggle";
+
+const links = [
+  { href: "/#experience", label: "experience", hideOnMobile: true },
+  { href: "/projects", label: "projects" },
+  { href: "/uses", label: "uses" },
+  { href: "/resume", label: "resume" },
+];
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
+      <div className="mx-auto flex h-14 w-full max-w-[860px] items-center justify-between gap-3 px-5 sm:px-7">
+        <Link
+          href="/"
+          className="font-display text-[17px] leading-none tracking-tight text-ink sm:text-[22px]"
+          aria-label={`${site.name} - home`}
+        >
+          snehonweb<span className="text-accent">.tech</span>
+        </Link>
+        <nav aria-label="Site" className="flex items-center gap-0.5 font-mono text-[10px] uppercase tracking-wider sm:text-[11px]">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`px-1.5 py-1.5 text-muted transition-colors hover:text-ink sm:px-2.5 ${
+                l.hideOnMobile ? "hidden sm:block" : ""
+              }`}
+            >
+              {l.label}
+            </Link>
+          ))}
+          <span aria-hidden className="mx-1 h-4 w-px bg-line sm:mx-1.5" />
+          <SoundToggle />
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+  );
+}

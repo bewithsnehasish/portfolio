@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f4f1e9;
+  --surface: #faf8f2;
+  --ink: #191813;
+  --muted: #6f6a5e;
+  --line: #ded7c7;
+  --line-strong: #c8c0ac;
+  --accent: #b8451b;
+  --accent-soft: #efd8cc;
+  --dot: #d8d1c0;
+}
+
+.dark {
+  --paper: #111110;
+  --surface: #181715;
+  --ink: #ece7dc;
+  --muted: #969082;
+  --line: #2a2721;
+  --line-strong: #3b372f;
+  --accent: #ff8a4c;
+  --accent-soft: #35231a;
+  --dot: #23211c;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
+  --font-note: var(--font-caveat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff8f0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Dotted paper backdrop, used behind the hero and the sign-off. */
+.bg-dots {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Custom cursor: an accent dot with a trailing ring. */
+.cursor-dot,
+.cursor-ring,
+.cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% -50%;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.cursor-trail {
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+.cursor-ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-radius 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    opacity 0.2s ease;
+}
+.cursor-ring.is-link {
+  width: 42px;
+  height: 42px;
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+.cursor-ring.is-media {
+  width: 54px;
+  height: 54px;
+  border-style: dashed;
+}
+.cursor-ring.is-text {
+  width: 3px;
+  height: 20px;
+  border: 0;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.cursor-ring.is-press {
+  width: 20px;
+  height: 20px;
+}
+.cursor-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor summary {
+  cursor: none;
+}
+
+/* The section under the pointer gets a soft wash and an underlined heading.
+   Pure CSS hover - no DOM writes, so no hydration mismatch. */
+section {
+  transition: background-color 0.45s ease;
+}
+section h2 {
+  position: relative;
+}
+section h2::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  section:hover {
+    background-color: color-mix(in oklab, var(--accent) 4%, var(--paper));
+  }
+  section:hover h2::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-trail {
+    display: none;
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Scroll reveal, toggled by IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Small caps-ish mono label used by section headings. */
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  transition: text-decoration-color 150ms ease;
+}
+.link-underline:hover {
+  text-decoration-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

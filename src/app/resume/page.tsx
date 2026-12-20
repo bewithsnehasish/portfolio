@@ -1,0 +1,129 @@
+import { Band } from "@/components/ui/band";
+import { PageHeader } from "@/components/ui/page-header";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { education, experience, highlights, site, stack } from "@/lib/data/profile";
+import { featuredProjects } from "@/lib/data/projects";
+import { ArrowUpRight, GitHub, LinkedIn, Mail } from "@/components/ui/icons";
+
+export const metadata = pageMetadata({
+  title: "Resume",
+  description:
+    "Resume of Snehasish Mandal, software development engineer at Optmyzr: experience, education at Lovely Professional University, skills and selected projects.",
+  path: "/resume",
+});
+
+export default function ResumePage() {
+  return (
+    <>
+      <PageHeader eyebrow="resume" title="Snehasish Mandal">
+        Software Development Engineer · {site.location}
+      </PageHeader>
+
+      <Band title="contact" note="reach me">
+        <ul className="grid gap-2 font-mono text-[12px] text-muted sm:grid-cols-2">
+          <li className="flex items-center gap-2">
+            <Mail className="size-3.5" />
+            <a href={`mailto:${site.email}`} className="link-underline text-ink">
+              {site.email}
+            </a>
+          </li>
+          <li className="flex items-center gap-2">
+            <LinkedIn className="size-3.5" />
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
+              linkedin/snehasishmandal-dev
+            </a>
+          </li>
+          <li className="flex items-center gap-2">
+            <GitHub className="size-3.5" />
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
+              github/bewithsnehasish
+            </a>
+          </li>
+          <li className="flex items-center gap-2">
+            <ArrowUpRight className="size-3.5" />
+            <a href={site.url} className="link-underline text-ink">
+              {new URL(site.url).host.replace(/^www\./, "")}
+            </a>
+          </li>
+        </ul>
+      </Band>
+
+      <Band title="experience" surface>
+        {experience.map((job) => (
+          <article key={job.company}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-[15px]">
+                {job.role} · <span className="text-muted">{job.company}</span>
+              </h3>
+              <span className="font-mono text-[11px] text-muted">
+                {job.period} · {job.location}
+              </span>
+            </div>
+            <ul className="mt-2 space-y-1.5 text-[13.5px] leading-6 text-muted">
+              {job.points.map((p) => (
+                <li key={p} className="flex gap-2.5">
+                  <span aria-hidden className="mt-[9px] size-1 shrink-0 rounded-full bg-accent" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </Band>
+
+      <Band title="education">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h3 className="text-[15px]">{education.school}</h3>
+            <p className="text-[13px] text-muted">
+              {education.degree} · {education.place}
+            </p>
+          </div>
+          <span className="font-mono text-[11px] text-muted">
+            {education.period} · {education.detail}
+          </span>
+        </div>
+      </Band>
+
+      <Band title="skills" surface>
+        <dl className="grid gap-4 sm:grid-cols-2">
+          {stack.map((g) => (
+            <div key={g.label}>
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                {g.label}
+              </dt>
+              <dd className="mt-1 text-[13px] leading-6 text-muted">{g.items.join(" · ")}</dd>
+            </div>
+          ))}
+        </dl>
+      </Band>
+
+      <Band title="projects">
+        <ul className="space-y-3">
+          {featuredProjects.map((p) => (
+            <li key={p.slug}>
+              <p className="text-[14px]">
+                {p.title}
+                <span className="text-muted"> · {p.stack.join(", ")}</span>
+              </p>
+              <p className="text-[12.5px] text-muted">{p.tagline}</p>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band title="highlights" surface>
+        <ul className="space-y-2 text-[13.5px] leading-6 text-muted">
+          {highlights.map((h) => (
+            <li key={h.title} className="flex gap-2.5">
+              <span aria-hidden className="mt-[9px] size-1 shrink-0 rounded-full bg-accent" />
+              <span>
+                <span className="text-ink">{h.title}</span> - {h.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Band>
+    </>
+  );
+}
