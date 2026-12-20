@@ -5,6 +5,7 @@ import { BackToTop } from "@/components/layout/back-to-top";
 
 const elsewhere = [
   { href: site.github, label: "github" },
+  { href: site.githubWork, label: "work github" },
   { href: site.linkedin, label: "linkedin" },
   { href: site.x, label: "x" },
 ];

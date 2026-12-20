@@ -40,6 +40,12 @@ export default function ResumePage() {
             </a>
           </li>
           <li className="flex items-center gap-2">
+            <GitHub className="size-3.5" />
+            <a href={site.githubWork} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
+              github/opt-sneh <span className="text-muted">(work)</span>
+            </a>
+          </li>
+          <li className="flex items-center gap-2">
             <ArrowUpRight className="size-3.5" />
             <a href={site.url} className="link-underline text-ink">
               {new URL(site.url).host.replace(/^www\./, "")}

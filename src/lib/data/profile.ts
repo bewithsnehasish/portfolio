@@ -25,6 +25,8 @@ export const site = {
   ],
   github: "https://github.com/bewithsnehasish",
   githubHandle: "bewithsnehasish",
+  githubWork: "https://github.com/opt-sneh",
+  githubWorkHandle: "opt-sneh",
   linkedin: "https://www.linkedin.com/in/snehasishmandal-dev/",
   x: "https://x.com/bewithsnehasish",
   xHandle: "bewithsnehasish",
