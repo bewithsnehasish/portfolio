@@ -38,7 +38,7 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} - ${site.role}`,
+    default: site.title,
     template: `%s - ${site.name}`,
   },
   description: site.description,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: site.name,
-    title: `${site.name} - ${site.role}`,
+    title: site.title,
     description: site.description,
     images: [
       {
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@bewithsnehasish",
     creator: "@bewithsnehasish",
-    title: `${site.name} - ${site.role}`,
+    title: site.title,
     description: site.description,
     images: ["/brand/og.png"],
   },

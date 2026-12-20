@@ -77,7 +77,7 @@ export default function Home() {
                 </nav>
               </div>
               <p className="mt-2 font-mono text-[13px] text-muted">
-                Software Development Engineer
+                Software Development Engineer at Optmyzr
               </p>
             </div>
           </div>
@@ -147,7 +147,8 @@ export default function Home() {
             <span className="text-ink">Snehasish Mandal</span> and{" "}
             <span className="text-ink">Sneh Mandal</span> are the same person, and{" "}
             <span className="text-ink">snehonweb</span> is the name I put on things I
-            build.
+            build. At <span className="text-ink">Optmyzr</span> I work as an{" "}
+            <span className="text-ink">SDE</span>, and the team there knows me as Sneh.
           </p>
         </div>
       </Band>

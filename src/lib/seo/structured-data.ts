@@ -54,7 +54,7 @@ export function profilePageJsonLd() {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     url: site.url,
-    name: `${site.name} - ${site.role}`,
+    name: site.title,
     mainEntity: personJsonLd,
   };
 }
