@@ -142,6 +142,13 @@ export default function Home() {
             </InlineWord>
             .
           </p>
+          <p>
+            Most people know me as <span className="text-ink">Sneh</span> -{" "}
+            <span className="text-ink">Snehasish Mandal</span> and{" "}
+            <span className="text-ink">Sneh Mandal</span> are the same person, and{" "}
+            <span className="text-ink">snehonweb</span> is the name I put on things I
+            build.
+          </p>
         </div>
       </Band>
 

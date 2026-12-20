@@ -3,15 +3,23 @@
 export const site = {
   name: "Snehasish Mandal",
   shortName: "Snehasish",
+  // Other names people search for me by: nickname, handle and brand.
+  aliases: ["Sneh", "Snehasish", "bewithsnehasish", "snehonweb"],
   role: "Software Development Engineer",
   company: "Optmyzr",
   location: "Hyderabad, India",
   email: "mandalsneh97@gmail.com",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://snehonweb.tech",
   description:
-    "Snehasish Mandal is a full-stack software engineer in Hyderabad, India. He builds web products with React, Next.js, TypeScript and C#/.NET, and works comfortably on Linux, Docker and CI/CD.",
+    "Snehasish Mandal (also known as Sneh) is a full-stack software engineer in Hyderabad, India. He builds web products with React, Next.js, TypeScript and C#/.NET, and works comfortably on Linux, Docker and CI/CD.",
   keywords: [
     "Snehasish Mandal",
+    "Sneh",
+    "Sneh Mandal",
+    "Snehasish",
+    "snehonweb",
+    "snehonweb.tech",
+    "bewithsnehasish",
     "software engineer",
     "full stack developer",
     "React developer",

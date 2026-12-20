@@ -6,6 +6,7 @@ export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  alternateName: site.aliases,
   url: site.url,
   jobTitle: site.role,
   email: `mailto:${site.email}`,
@@ -24,7 +25,7 @@ export const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "Lovely Professional University",
   },
-  sameAs: [site.github, site.linkedin, site.x],
+  sameAs: [site.github, site.githubWork, site.linkedin, site.x],
   knowsAbout: [
     "TypeScript",
     "React",
