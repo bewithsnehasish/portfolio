@@ -46,6 +46,9 @@ export const metadata: Metadata = {
   publisher: site.name,
   applicationName: site.name,
   category: "technology",
+  verification: {
+    google: "4Gia0JMF3J2GKUwyf8DQx5Q407gefOYk4jSVDN84Iqo",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
