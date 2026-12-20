@@ -97,16 +97,36 @@ export function AnimatedBanner() {
 
     function onVisibility() {
       if (document.hidden) pause();
-      else play();
+      else if (started) play();
     }
 
     readTheme();
     resize();
-    if (reduce) {
-      draw(0);
-    } else {
-      play();
+
+    let started = false;
+    let idleHandle = 0;
+    function begin() {
+      if (started) return;
+      started = true;
+      if (reduce) draw(0);
+      else play();
     }
+    // Wait until the page has loaded, so the animation never competes with
+    // the largest contentful paint.
+    type IdleWindow = Window & {
+      requestIdleCallback?: (cb: IdleRequestCallback, opts?: IdleRequestOptions) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const idleWindow = window as IdleWindow;
+    function schedule() {
+      if (idleWindow.requestIdleCallback) {
+        idleHandle = idleWindow.requestIdleCallback(begin, { timeout: 1500 });
+      } else {
+        idleHandle = window.setTimeout(begin, 400);
+      }
+    }
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
 
     const onResize = () => {
       resize();
@@ -124,6 +144,9 @@ export function AnimatedBanner() {
 
     return () => {
       pause();
+      window.removeEventListener("load", schedule);
+      if (idleWindow.cancelIdleCallback) idleWindow.cancelIdleCallback(idleHandle);
+      else window.clearTimeout(idleHandle);
       observer.disconnect();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);

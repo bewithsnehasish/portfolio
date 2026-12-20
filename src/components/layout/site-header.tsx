@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { site } from "@/lib/data/profile";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { SoundToggle } from "@/components/layout/sound-toggle";
 
@@ -17,7 +16,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="font-display text-[17px] leading-none tracking-tight text-ink sm:text-[22px]"
-          aria-label={`${site.name} - home`}
+          aria-label="snehonweb.tech - home"
         >
           snehonweb<span className="text-accent">.tech</span>
         </Link>

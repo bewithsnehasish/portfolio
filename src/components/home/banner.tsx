@@ -11,7 +11,6 @@ export function Banner() {
         alt=""
         aria-hidden
         fill
-        priority
         sizes="(max-width: 860px) 100vw, 860px"
         className="object-cover dark:hidden"
       />

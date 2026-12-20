@@ -53,6 +53,7 @@ export function Cursor() {
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
+      if (!raf) raf = requestAnimationFrame(loop); // only animate once the mouse is in use
       x = event.clientX;
       y = event.clientY;
       dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -101,7 +102,6 @@ export function Cursor() {
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
-    raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
