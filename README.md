@@ -72,9 +72,12 @@ The site URL comes from `NEXT_PUBLIC_SITE_URL` (see `.env.example`).
 
 ## Deploy
 
-Deploy on Vercel, then point the domain at it:
+Hosted on AWS Amplify (Gen 3) from this repository.
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the final domain in the Vercel project settings.
-2. Add the domain in Vercel, then follow the DNS records Vercel shows (usually an `A` record for the apex and a `CNAME` for `www`).
-3. Submit `https://<domain>/sitemap.xml` in Google Search Console once it is live.
+1. Set `NEXT_PUBLIC_SITE_URL` in the Amplify console under Environment variables.
+2. Connect the repo in Amplify for Git deploys, or deploy from the CLI with `aws amplifygen3 deploy`.
+3. Add the domain under Domain management, then create the DNS records Amplify shows at your registrar.
+4. Submit `https://snehonweb.tech/sitemap.xml` in Google Search Console once it is live.
+
+GitHub activity data is refreshed by `.github/workflows/github-activity.yml`; the commit it makes also triggers a new Amplify build.
 
