@@ -42,6 +42,12 @@ export function Band({
           <h2 className="font-display text-[30px] leading-none tracking-tight print:text-[20px] print:tracking-normal">
             {title}
           </h2>
+          {/* Also the bench mini Sneh sits on. */}
+          <span
+            aria-hidden
+            data-bench
+            className="flex-1 border-b border-dashed border-line-strong print:hidden"
+          />
           {note ? (
             <span className="font-mono text-[10px] uppercase tracking-wider text-muted print:hidden">
               {note}

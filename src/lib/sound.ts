@@ -83,6 +83,18 @@ const kit = {
     tone(vary(240), 150, { gain: 0.04, length: 0.035 });
   },
   pop: () => tone(vary(300), 820, { gain: 0.12, length: 0.09 }),
+  hop: () => tone(vary(190), 430, { gain: 0.1, length: 0.16 }),
+  land() {
+    knock(vary(500), { gain: 0.16, length: 0.05 });
+    tone(vary(120), 55, { gain: 0.13, length: 0.12 });
+  },
+  whoosh: () => [420, 760, 520].forEach((pitch, i) => knock(vary(pitch), { at: i * 0.14, gain: 0.24, length: 0.28 })),
+  slide: () => knock(vary(2100), { gain: 0.12, length: 0.28 }),
+  slip: () => tone(vary(880), 170, { gain: 0.08, length: 0.42 }),
+  giggle: () =>
+    [0, 1, 2, 3, 4].forEach((i) =>
+      tone(vary(520), 800, { at: i * 0.12, gain: 0.07, length: 0.08 }),
+    ),
   light() {
     marimba(7);
     marimba(9, 0.08);

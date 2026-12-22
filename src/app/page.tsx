@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Avatar } from "@/components/home/avatar";
 import { Banner } from "@/components/home/banner";
+import { MiniSneh } from "@/components/home/mini-sneh";
 import { Band } from "@/components/ui/band";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { LiveClock } from "@/components/ui/live-clock";
@@ -59,8 +60,10 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdScript(profilePageJsonLd()) }}
       />
 
+      <MiniSneh />
+
       {/* Hero */}
-      <section aria-labelledby="intro-title" className="border-b border-dashed border-line">
+      <section id="intro" aria-labelledby="intro-title" className="border-b border-dashed border-line">
         <Banner />
         <div className="px-5 sm:px-7">
           <div className="relative z-10 -mt-12 flex flex-wrap items-end gap-4 sm:-mt-14 sm:gap-5">

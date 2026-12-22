@@ -39,7 +39,7 @@ portfolio/
 │  │  └─ icon.png           favicons (Next.js file conventions)
 │  ├─ components/
 │  │  ├─ layout/            header, footer, theme toggle + theme script
-│  │  ├─ home/              banner, talking avatar, project showcase, stack tabs, GitHub activity
+│  │  ├─ home/              banner, talking avatar, mini Sneh, project showcase, stack tabs, GitHub activity
 │  │  └─ ui/                reusable pieces: band, project card, page header, icons, clock, copy email
 │  └─ lib/
 │     ├─ data/              ALL content: profile.ts, projects.ts, github.json
