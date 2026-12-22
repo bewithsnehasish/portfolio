@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { click, tick } from "@/lib/sound";
+import { play } from "@/lib/sound";
 
 // Shared with the toggle: localStorage is the source of truth.
 function subscribe(onChange: () => void) {
@@ -15,38 +15,26 @@ export function useSoundEnabled() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
-// Plays the quiet tick/click kit once the visitor turns sound on.
+const isControl = (event: Event) =>
+  Boolean((event.target as Element | null)?.closest?.("a[href], button, summary"));
+
+// Gives links and buttons the sound of a real key: a knock going down and a
+// lighter one coming up. Pieces with their own sound play it on top.
 export function SoundEffects() {
   const enabled = useSoundEnabled();
 
   useEffect(() => {
     if (!enabled) return;
-
-    let lastY = window.scrollY;
-    let travelled = 0;
-    let lastTick = 0;
-
-    const onScroll = () => {
-      const y = window.scrollY;
-      travelled += Math.abs(y - lastY);
-      lastY = y;
-      const now = performance.now();
-      if (travelled > 150 && now - lastTick > 80) {
-        travelled = 0;
-        lastTick = now;
-        tick();
-      }
+    const onDown = (event: PointerEvent) => {
+      if (event.button === 0 && isControl(event)) play("press");
     };
-
     const onClick = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest("a, button, summary, input, label, [role=button]")) click();
+      if (isControl(event)) play("release");
     };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onDown);
     document.addEventListener("click", onClick);
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("click", onClick);
     };
   }, [enabled]);

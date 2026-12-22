@@ -7,69 +7,66 @@ import { useEffect, useRef } from "react";
 // links, a dashed one over images. Clicks leave a short ripple.
 // Only runs for mouse pointers; touch devices keep their normal cursor.
 export function Cursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const trailA = useRef<HTMLDivElement>(null);
-  const trailB = useRef<HTMLDivElement>(null);
-  const trailC = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    const trails = [trailA.current, trailB.current, trailC.current].filter((el): el is HTMLDivElement => Boolean(el));
-    if (!dot || !ring) return;
+    const box = boxRef.current;
+    if (!box || !window.matchMedia("(pointer: fine)").matches) return;
+    const [ring, dot, ...trails] = [...box.children] as HTMLElement[];
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.documentElement.classList.add("has-custom-cursor");
-
-    let x = -100;
-    let y = -100;
-    let rx = x;
-    let ry = y;
-    const tx = trails.map(() => x);
-    const ty = trails.map(() => y);
+    const followers = [ring, ...trails].map((el) => ({ el, x: 0, y: 0 }));
+    let x = 0;
+    let y = 0;
     let raf = 0;
+    let shown = false;
 
+    const place = (el: HTMLElement, px: number, py: number) => {
+      el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+    };
+
+    // Each follower chases the one before it, and the loop rests once they catch up.
     const loop = () => {
-      const ringEase = reduce ? 1 : 0.18;
-      rx += (x - rx) * ringEase;
-      ry += (y - ry) * ringEase;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-
-      let px = rx;
-      let py = ry;
-      trails.forEach((trail, i) => {
-        const ease = reduce ? 1 : 0.32;
-        tx[i] += (px - tx[i]) * ease;
-        ty[i] += (py - ty[i]) * ease;
-        trail.style.transform = `translate3d(${tx[i]}px, ${ty[i]}px, 0)`;
-        px = tx[i];
-        py = ty[i];
+      let px = x;
+      let py = y;
+      let moving = false;
+      followers.forEach((f, i) => {
+        const ease = reduce ? 1 : i === 0 ? 0.18 : 0.32;
+        f.x += (px - f.x) * ease;
+        f.y += (py - f.y) * ease;
+        if (Math.abs(px - f.x) + Math.abs(py - f.y) > 0.1) moving = true;
+        place(f.el, f.x, f.y);
+        px = f.x;
+        py = f.y;
       });
+      raf = moving ? requestAnimationFrame(loop) : 0;
+    };
 
-      raf = requestAnimationFrame(loop);
+    const show = (visible: boolean) => {
+      shown = visible;
+      dot.style.opacity = ring.style.opacity = visible ? "1" : "0";
+      trails.forEach((trail, i) => (trail.style.opacity = visible ? String(0.28 - i * 0.07) : "0"));
     };
 
     const onMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
-      if (!raf) raf = requestAnimationFrame(loop); // only animate once the mouse is in use
       x = event.clientX;
       y = event.clientY;
-      dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-      trails.forEach((trail, i) => (trail.style.opacity = String(0.28 - i * 0.07)));
+      if (!shown) {
+        document.documentElement.classList.add("has-custom-cursor");
+        followers.forEach((f) => Object.assign(f, { x, y }));
+        show(true);
+      }
+      place(dot, x, y);
+      if (!raf) raf = requestAnimationFrame(loop);
 
       const target = event.target as Element | null;
-      const interactive = target?.closest("a, button, summary, label, [role=button]");
-      const media = target?.closest("img, canvas, video");
-      const text = target?.closest("p, li, h1, h2, h3, h4, blockquote, dd, dt");
-      ring.classList.toggle("is-link", Boolean(interactive));
-      ring.classList.toggle("is-media", !interactive && Boolean(media));
-      ring.classList.toggle("is-text", !interactive && !media && Boolean(text));
-
-
+      const link = Boolean(target?.closest("a[href], button, summary, label"));
+      const media = !link && Boolean(target?.closest("img, canvas, video"));
+      const text = !link && !media && Boolean(target?.closest("p, li, h1, h2, h3, h4, dd, dt, input"));
+      ring.classList.toggle("is-link", link);
+      ring.classList.toggle("is-media", media);
+      ring.classList.toggle("is-text", text);
     };
 
     const onDown = (event: PointerEvent) => {
@@ -77,26 +74,20 @@ export function Cursor() {
       ring.classList.add("is-press");
       if (reduce) return;
 
+      const at = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
       const ripple = document.createElement("span");
       ripple.className = "cursor-ripple";
-      ripple.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
       document.body.appendChild(ripple);
-      ripple
-        .animate(
-          [
-            { transform: `translate3d(${event.clientX}px, ${event.clientY}px, 0) scale(0.4)`, opacity: 0.5 },
-            { transform: `translate3d(${event.clientX}px, ${event.clientY}px, 0) scale(2.4)`, opacity: 0 },
-          ],
-          { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-        )
-        .addEventListener("finish", () => ripple.remove());
+      ripple.animate(
+        [
+          { transform: `${at} scale(0.4)`, opacity: 0.5 },
+          { transform: `${at} scale(2.4)`, opacity: 0 },
+        ],
+        { duration: 450, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      ).onfinish = () => ripple.remove();
     };
     const onUp = () => ring.classList.remove("is-press");
-    const onLeave = () => {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-      trails.forEach((trail) => (trail.style.opacity = "0"));
-    };
+    const onLeave = () => show(false);
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
@@ -114,12 +105,12 @@ export function Cursor() {
   }, []);
 
   return (
-    <>
-      <div ref={trailA} aria-hidden className="cursor-trail" />
-      <div ref={trailB} aria-hidden className="cursor-trail" />
-      <div ref={trailC} aria-hidden className="cursor-trail" />
-      <div ref={ringRef} aria-hidden className="cursor-ring" />
-      <div ref={dotRef} aria-hidden className="cursor-dot" />
-    </>
+    <div ref={boxRef} aria-hidden className="print:hidden">
+      <div className="cursor-ring" />
+      <div className="cursor-dot" />
+      <div className="cursor-trail" />
+      <div className="cursor-trail" />
+      <div className="cursor-trail" />
+    </div>
   );
 }

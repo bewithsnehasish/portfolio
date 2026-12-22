@@ -11,7 +11,7 @@ const links = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-14 w-full max-w-[860px] items-center justify-between gap-3 px-5 sm:px-7">
         <Link
           href="/"
@@ -37,6 +37,8 @@ export function SiteHeader() {
           <ThemeToggle />
         </nav>
       </div>
+      {/* Fills as the page is read. */}
+      <span aria-hidden className="read-progress absolute inset-x-0 -bottom-px h-px bg-accent" />
     </header>
   );
 }

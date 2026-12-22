@@ -1,6 +1,29 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/data/profile";
 
+// A page's openGraph and twitter objects replace the layout's instead of merging,
+// so both places build them from these shared parts.
+export const openGraphBase = {
+  type: "website",
+  locale: "en_US",
+  siteName: site.name,
+  images: [
+    {
+      url: "/brand/og.png",
+      width: 1200,
+      height: 630,
+      alt: `${site.name}, ${site.role}`,
+    },
+  ],
+} satisfies Metadata["openGraph"];
+
+export const twitterBase = {
+  card: "summary_large_image",
+  site: `@${site.xHandle}`,
+  creator: `@${site.xHandle}`,
+  images: ["/brand/og.png"],
+} satisfies Metadata["twitter"];
+
 // Per-page metadata helper so canonicals and OG URLs stay correct on every route.
 export function pageMetadata({
   title,
@@ -11,19 +34,12 @@ export function pageMetadata({
   description: string;
   path: string;
 }): Metadata {
+  const fullTitle = `${title} - ${site.name}`;
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: {
-      title: `${title} - ${site.name}`,
-      description,
-      url: path,
-      type: "website",
-    },
-    twitter: {
-      title: `${title} - ${site.name}`,
-      description,
-    },
+    openGraph: { ...openGraphBase, title: fullTitle, description, url: path },
+    twitter: { ...twitterBase, title: fullTitle, description },
   };
 }

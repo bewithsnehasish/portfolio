@@ -2,6 +2,19 @@ import Image from "next/image";
 import type { Project } from "@/lib/data/projects";
 import { ArrowUpRight, GitHub, Globe } from "@/components/ui/icons";
 
+// Props for a project's main link. A project with nowhere to go gets none,
+// so its <a> stays plain instead of pointing at a dead page.
+export function projectLink({ title, live, repo }: Project) {
+  const href = live ?? repo;
+  if (!href) return {};
+  return {
+    href,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "aria-label": `${title} - ${live ? "visit site" : "view repository"}`,
+  };
+}
+
 function initials(title: string) {
   return title
     .split(/[\s-]+/)
@@ -11,7 +24,7 @@ function initials(title: string) {
     .join("");
 }
 
-function Cover({ project }: { project: Project }) {
+function Cover({ project, eager }: { project: Project; eager: boolean }) {
   if (project.cover) {
     return (
       <Image
@@ -20,6 +33,7 @@ function Cover({ project }: { project: Project }) {
         width={1280}
         height={800}
         sizes="(max-width: 640px) 100vw, 430px"
+        loading={eager ? "eager" : "lazy"}
         className="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
       />
     );
@@ -39,18 +53,22 @@ function Cover({ project }: { project: Project }) {
   );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
-  const primary = project.live ?? project.repo;
+// Pass eager for cards that are on screen as soon as the page opens.
+export function ProjectCard({ project, eager = false }: { project: Project; eager?: boolean }) {
   return (
     <article className="group flex h-full flex-col">
       <a
-        href={primary}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title} - ${project.live ? "visit site" : "view repository"}`}
-        className="block aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface"
+        {...projectLink(project)}
+        className="relative block aspect-[16/10] overflow-hidden rounded-md border border-line bg-surface transition-colors duration-300 group-hover:border-line-strong"
       >
-        <Cover project={project} />
+        <Cover project={project} eager={eager} />
+        <span
+          aria-hidden
+          className="absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1.5 border border-white/15 bg-black/65 px-2 py-1 font-mono text-[10px] tracking-wider text-white/90 opacity-0 backdrop-blur-sm transition duration-300 ease-out group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
+        >
+          {project.live ? "visit" : project.repo ? "read the code" : "offline. it had a good run"}
+          {project.live || project.repo ? <ArrowUpRight className="size-3" /> : null}
+        </span>
       </a>
 
       <div className="mt-3 flex flex-1 flex-col">
@@ -94,15 +112,6 @@ export function ProjectCard({ project }: { project: Project }) {
                 <GitHub className="size-4" />
               </a>
             ) : null}
-            <a
-              href={primary}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.title} - open`}
-              className="transition-colors hover:text-ink"
-            >
-              <ArrowUpRight className="size-4" />
-            </a>
           </div>
         </div>
       </div>

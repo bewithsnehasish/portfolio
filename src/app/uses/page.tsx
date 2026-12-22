@@ -7,7 +7,7 @@ import { ArrowUpRight } from "@/components/ui/icons";
 export const metadata = pageMetadata({
   title: "Uses",
   description:
-    "The setup Snehasish Mandal uses: Arch Linux with i3, Neovim with lazy.nvim, komorebi on Windows, Docker, GitHub Actions and Vercel.",
+    "The setup Snehasish Mandal uses: Arch Linux with i3, Neovim with lazy.nvim, komorebi on Windows, Docker, GitHub Actions and AWS Amplify.",
   path: "/uses",
 });
 
@@ -33,7 +33,7 @@ const groups = [
     items: [
       { name: "Docker", note: "reproducible everything" },
       { name: "Git + GitHub Actions", note: "CI/CD" },
-      { name: "Vercel", note: "where this site runs" },
+      { name: "AWS Amplify", note: "where this site runs" },
       { name: "PowerShell 7", note: "on Windows" },
     ],
   },

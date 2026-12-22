@@ -2,6 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+// A guess at what I am doing, from the hour and the day in Hyderabad.
+function mood(hour: number, weekend: boolean) {
+  if (hour < 8) return "asleep";
+  if (weekend) return "touching grass";
+  if (hour < 10) return "waking up";
+  return hour < 19 ? "at work" : "in neovim";
+}
+
 // Local time in Hyderabad (IST). Starts as a placeholder so hydration matches.
 export function LiveClock() {
   const [now, setNow] = useState<string | null>(null);
@@ -13,18 +21,16 @@ export function LiveClock() {
       minute: "2-digit",
       hour12: true,
     });
-    const day = new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Kolkata",
-      weekday: "long",
-    });
     const tick = () => {
       const d = new Date();
-      setNow(`${time.format(d)} · ${day.format(d).toLowerCase()} // ist`);
+      const ist = new Date(d.getTime() + 330 * 60_000); // read with the UTC getters
+      const weekend = ist.getUTCDay() % 6 === 0;
+      setNow(`${time.format(d)} ist // probably ${mood(ist.getUTCHours(), weekend)}`);
     };
     tick();
     const id = setInterval(tick, 30_000);
     return () => clearInterval(id);
   }, []);
 
-  return <span suppressHydrationWarning>{now ?? "--:-- · ist"}</span>;
+  return <span suppressHydrationWarning>{now ?? "--:-- ist"}</span>;
 }

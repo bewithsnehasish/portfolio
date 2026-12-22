@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/data/profile";
+import { openGraphBase, twitterBase } from "@/lib/seo/metadata";
 import { jsonLdScript, websiteJsonLd } from "@/lib/seo/structured-data";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ThemeScript } from "@/components/layout/theme-script";
-import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { SoundEffects } from "@/components/layout/sound-effects";
 import { Cursor } from "@/components/layout/cursor";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,29 +53,12 @@ export const metadata: Metadata = {
     google: "4Gia0JMF3J2GKUwyf8DQx5Q407gefOYk4jSVDN84Iqo",
   },
   openGraph: {
-    type: "website",
-    locale: "en_US",
+    ...openGraphBase,
     url: "/",
-    siteName: site.name,
     title: site.title,
     description: site.description,
-    images: [
-      {
-        url: "/brand/og.png",
-        width: 1200,
-        height: 630,
-        alt: `${site.name}, ${site.role}`,
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    site: "@bewithsnehasish",
-    creator: "@bewithsnehasish",
-    title: site.title,
-    description: site.description,
-    images: ["/brand/og.png"],
-  },
+  twitter: { ...twitterBase, title: site.title, description: site.description },
   robots: {
     index: true,
     follow: true,
@@ -92,17 +76,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1e9" },
-    { media: "(prefers-color-scheme: dark)", color: "#111110" },
-  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} ${caveat.variable} dark h-full antialiased`}
     >
@@ -112,14 +93,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <SmoothScroll />
         <SoundEffects />
-        <Cursor />
         <SiteHeader />
-        <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col border-x border-dashed border-line">
+        <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col border-x border-dashed border-line print:max-w-none print:border-0">
           <main id="top" className="flex-1">
             {children}
           </main>
         </div>
         <SiteFooter />
+        <Cursor />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd) }}

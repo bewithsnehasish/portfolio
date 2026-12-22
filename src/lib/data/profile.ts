@@ -54,7 +54,7 @@ export const stack: StackGroup[] = [
   },
   {
     label: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Redux Toolkit", "shadcn/ui"],
+    items: ["React", "Next.js", "Tailwind CSS", "Redux Toolkit", "Material-UI", "shadcn/ui"],
   },
   {
     label: "Backend",
@@ -68,6 +68,7 @@ export const stack: StackGroup[] = [
     label: "Tools",
     items: [
       "Docker",
+      "Nginx",
       "Git",
       "GitHub Actions",
       "CI/CD",
@@ -92,6 +93,7 @@ export const experience = [
       "Work across a React, Redux and Material-UI frontend and a C#/.NET backend: fix production bugs wherever they sit and build features on the Google, Meta and Microsoft Ads APIs, including a competitor auction insights view.",
       "Migrated a large React frontend from Webpack to Rspack, cutting CI build time by about 75% and build memory by about 70%.",
       "Contributed to an AI assistant for ad managers.",
+      "Joined as an SDE Intern in March 2026 and moved up to SDE.",
     ],
   },
   {
@@ -102,7 +104,7 @@ export const experience = [
     location: "Jalandhar, India",
     period: "Aug 2025 - Mar 2026",
     points: [
-      "Built the complete Next.js frontend of LPU Live (lpulive.lpu.in), a real-time chat app used by 40,000+ students and staff within a month of launch.",
+      "Rebuilt LPU Live (lpulive.lpu.in), the campus real-time chat app, with Mayank Kumar Gupta. I built the complete Next.js frontend, and 40,000+ students and staff used it within a month of launch.",
       "Deployed and ran it on bare-metal Linux servers with Docker, Nginx and self-hosted object storage.",
     ],
   },
@@ -149,30 +151,30 @@ export const education = {
   period: "2023 - 2027",
 };
 
+// The ones with a note are the "side quests" on the home page.
 export const highlights = [
   {
-    title: "Built LPU Live",
-    detail: "Campus platform used by 40,000+ students.",
-    kind: "product",
+    title: "Rebuilt LPU Live",
+    detail: "Campus chat app used by 40,000+ students and staff.",
   },
   {
     title: "Top 7 of 150 teams",
     detail: "Byte-Bash Hackathon, Lovely Professional University.",
-    kind: "hackathon",
+    note: "143 teams later",
   },
   {
     title: "CTF mentor & moderator",
-    detail: "Guided 200+ teams at a cybersecurity hackathon.",
-    kind: "community",
+    detail: "Helped run a capture the flag contest with 200+ participants.",
+    note: "i knew where the flag was",
   },
   {
     title: "First rank, regional debate",
     detail: "Kendriya Vidyalaya Sangathan debate competition.",
-    kind: "award",
+    note: "good luck in code review",
   },
   {
     title: "Second runner-up, debate",
     detail: "Department of Literature and Speaking Skills, LPU.",
-    kind: "award",
+    note: "still arguing about this one",
   },
 ];

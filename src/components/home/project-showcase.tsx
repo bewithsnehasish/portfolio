@@ -1,32 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import type { Project } from "@/lib/data/projects";
-import { ProjectCard } from "@/components/ui/project-card";
+import { ProjectCard, projectLink } from "@/components/ui/project-card";
 import { ArrowLeft, ArrowRight, GitHub, Globe } from "@/components/ui/icons";
 
-const INTERVAL = 5200;
-
 // One project takes the center stage at a time while the rest fill the grid.
+// It only changes when the visitor asks, so nothing moves under their pointer.
 // The featured project leaves its grid slot and the previous one re-enters it,
 // so a single card swaps per step and the layout never shifts.
 export function ProjectShowcase({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState(0);
-  const paused = useRef(false);
   const count = projects.length;
   const current = projects[active];
   const rest = projects.filter((_, index) => index !== active);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (!paused.current && !document.hidden) {
-        setActive((value) => (value + 1) % count);
-      }
-    }, INTERVAL);
-    return () => window.clearInterval(id);
-  }, [count]);
 
   const go = (index: number) => setActive((index + count) % count);
 
@@ -37,22 +25,14 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
         role="region"
         aria-roledescription="carousel"
         aria-label="Featured project"
-        onMouseEnter={() => (paused.current = true)}
-        onMouseLeave={() => (paused.current = false)}
-        onFocusCapture={() => (paused.current = true)}
-        onBlurCapture={() => (paused.current = false)}
         className="border border-line bg-surface"
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line sm:aspect-[16/8]">
           {projects.map((p, i) => (
             <a
               key={p.slug}
-              href={p.live ?? p.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-hidden={i !== active}
-              tabIndex={i === active ? 0 : -1}
-              aria-label={`${p.title} - ${p.live ? "visit site" : "view repository"}`}
+              {...projectLink(p)}
+              inert={i !== active}
               className={`absolute inset-0 block transition-opacity ease-out ${
                 i === active
                   ? "opacity-100 duration-700"
@@ -65,7 +45,6 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                   alt={p.coverAlt ?? `${p.title} preview`}
                   fill
                   sizes="(max-width: 860px) 100vw, 860px"
-                  priority={i === 0}
                   className={`object-cover object-top transition-transform duration-[1400ms] ease-out ${
                     i === active ? "scale-100" : "scale-[1.04]"
                   }`}
@@ -98,7 +77,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-line pt-4">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center">
               {projects.map((p, i) => (
                 <button
                   key={p.slug}
@@ -106,10 +85,14 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                   onClick={() => go(i)}
                   aria-label={`Show ${p.title}`}
                   aria-current={i === active}
-                  className={`h-1.5 transition-all duration-300 ${
-                    i === active ? "w-7 bg-accent" : "w-1.5 bg-line-strong hover:bg-muted"
-                  }`}
-                />
+                  className="group grid h-8 min-w-6 place-items-center"
+                >
+                  <span
+                    className={`h-1.5 transition-all duration-300 ${
+                      i === active ? "w-7 bg-accent" : "w-2 bg-line-strong group-hover:bg-muted"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
 

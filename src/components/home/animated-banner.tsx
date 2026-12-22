@@ -19,6 +19,7 @@ function field(nx: number, ny: number, t: number) {
   return Math.min(1, Math.max(0, v));
 }
 
+// The dots swell around the pointer, and a click sends a ring through them.
 export function AnimatedBanner() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -40,6 +41,8 @@ export function AnimatedBanner() {
     let paper = "#111110";
     let last = 0;
     const start = performance.now();
+    const pointer = { x: 0, y: 0, inside: false, glow: 0 };
+    let ring = { x: 0, y: 0, at: -Infinity };
 
     function readTheme() {
       const styles = getComputedStyle(document.documentElement);
@@ -58,6 +61,10 @@ export function AnimatedBanner() {
     }
 
     function draw(t: number) {
+      pointer.glow += ((pointer.inside ? 0.75 : 0) - pointer.glow) * 0.12;
+      const age = performance.now() / 1000 - ring.at;
+      const spread = age * 420;
+      const force = Math.max(0, 1 - age / 1.6);
       g.fillStyle = paper;
       g.fillRect(0, 0, width, height);
       g.fillStyle = accent;
@@ -66,12 +73,23 @@ export function AnimatedBanner() {
       const rows = Math.ceil(height / CELL);
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
-          const v = field(x / cols, y / rows, t);
+          const px = x * CELL + CELL / 2;
+          const py = y * CELL + CELL / 2;
+          let v = field(x / cols, y / rows, t);
+          if (pointer.glow > 0.01) {
+            const near = ((px - pointer.x) ** 2 + (py - pointer.y) ** 2) / 7000;
+            v += pointer.glow * Math.exp(-near);
+          }
+          if (force > 0) {
+            const off = (Math.hypot(px - ring.x, py - ring.y) - spread) / 26;
+            v += force * Math.exp(-off * off);
+          }
+          v = Math.min(1, v);
           const r = v * CELL * 0.5;
           if (r < 0.4) continue;
           g.globalAlpha = 0.3 + 0.7 * v;
           g.beginPath();
-          g.arc(x * CELL + CELL / 2, y * CELL + CELL / 2, r, 0, Math.PI * 2);
+          g.arc(px, py, r, 0, Math.PI * 2);
           g.fill();
         }
       }
@@ -86,7 +104,7 @@ export function AnimatedBanner() {
     }
 
     function play() {
-      if (reduce || raf) return;
+      if (reduce || raf || !started || !visible || document.hidden) return;
       raf = requestAnimationFrame(loop);
     }
 
@@ -97,11 +115,20 @@ export function AnimatedBanner() {
 
     function onVisibility() {
       if (document.hidden) pause();
-      else if (started) play();
+      else play();
     }
 
     readTheme();
     resize();
+
+    // Stop drawing while the banner is scrolled out of view.
+    let visible = true;
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) play();
+      else pause();
+    });
+    intersection.observe(el);
 
     let started = false;
     let idleHandle = 0;
@@ -135,6 +162,22 @@ export function AnimatedBanner() {
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
 
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      pointer.x = event.offsetX;
+      pointer.y = event.offsetY;
+      pointer.inside = true;
+    };
+    const onLeave = () => {
+      pointer.inside = false;
+    };
+    const onDown = (event: PointerEvent) => {
+      ring = { x: event.offsetX, y: event.offsetY, at: performance.now() / 1000 };
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("pointerdown", onDown);
+
     // Re-read the palette when the theme class flips.
     const observer = new MutationObserver(() => {
       readTheme();
@@ -147,9 +190,13 @@ export function AnimatedBanner() {
       window.removeEventListener("load", schedule);
       if (idleWindow.cancelIdleCallback) idleWindow.cancelIdleCallback(idleHandle);
       else window.clearTimeout(idleHandle);
+      intersection.disconnect();
       observer.disconnect();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("pointerdown", onDown);
     };
   }, []);
 

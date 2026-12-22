@@ -17,7 +17,7 @@ export function HandNote({
   return (
     <span
       aria-hidden
-      className={`pointer-events-none inline-flex w-36 select-none flex-col items-center justify-end gap-0.5 text-center font-note text-[22px] leading-[1.1] font-normal tracking-normal text-muted ${className}`}
+      className={`hand-note pointer-events-none inline-flex w-36 select-none flex-col items-center justify-end gap-0.5 text-center font-note text-[22px] leading-[1.1] font-normal tracking-normal text-muted ${className}`}
     >
       <span className={`whitespace-pre-line ${onLeft ? "rotate-[-4deg]" : "rotate-[4deg]"}`}>
         {text}
@@ -33,8 +33,8 @@ export function HandNote({
           onLeft ? "self-end" : "scale-x-[-1] self-start"
         }`}
       >
-        <path d="M12 4C8 22 24 41 59 38" />
-        <path d="M50 30C53 34 57 37 61 38C57 40 53 42 49 46" />
+        <path pathLength={1} d="M12 4C8 22 24 41 59 38" />
+        <path pathLength={1} d="M50 30C53 34 57 37 61 38C57 40 53 42 49 46" />
       </svg>
     </span>
   );

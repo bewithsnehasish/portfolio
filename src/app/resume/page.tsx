@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { education, experience, highlights, site, stack } from "@/lib/data/profile";
 import { featuredProjects } from "@/lib/data/projects";
-import { ArrowUpRight, GitHub, LinkedIn, Mail } from "@/components/ui/icons";
+import { ArrowUp, ArrowUpRight, GitHub, LinkedIn, Mail } from "@/components/ui/icons";
 
 export const metadata = pageMetadata({
   title: "Resume",
@@ -16,7 +16,7 @@ export default function ResumePage() {
   return (
     <>
       <PageHeader eyebrow="resume" title="Snehasish Mandal">
-        Software Development Engineer · {site.location}
+        {site.role} · {site.location}
       </PageHeader>
 
       <Band title="contact" note="reach me">
@@ -52,29 +52,41 @@ export default function ResumePage() {
             </a>
           </li>
         </ul>
+        <a
+          href="/snehasish-mandal-resume.pdf"
+          download
+          className="mt-6 inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent print:hidden"
+        >
+          download pdf <ArrowUp className="size-3.5 rotate-180" />
+        </a>
       </Band>
 
       <Band title="experience" surface>
-        {experience.map((job) => (
-          <article key={job.company}>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[15px]">
-                {job.role} · <span className="text-muted">{job.company}</span>
-              </h3>
-              <span className="font-mono text-[11px] text-muted">
-                {job.period} · {job.location}
-              </span>
-            </div>
-            <ul className="mt-2 space-y-1.5 text-[13.5px] leading-6 text-muted">
-              {job.points.map((p) => (
-                <li key={p} className="flex gap-2.5">
-                  <span aria-hidden className="mt-[9px] size-1 shrink-0 rounded-full bg-accent" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        <div className="space-y-8 print:space-y-3">
+          {experience.map((job) => (
+            <article key={job.company} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[15px]">
+                  {job.role} · <span className="text-muted">{job.company}</span>
+                </h3>
+                <span className="font-mono text-[11px] text-muted">
+                  {job.period} · {job.location}
+                </span>
+              </div>
+              <ul className="mt-2 space-y-1.5 text-[13.5px] leading-6 text-muted print:mt-1 print:space-y-0 print:text-[12.5px] print:leading-5">
+                {job.points.map((p) => (
+                  <li key={p} className="flex gap-2.5">
+                    <span
+                      aria-hidden
+                      className="mt-[9px] size-1 shrink-0 rounded-full bg-accent print:mt-2"
+                    />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </Band>
 
       <Band title="education">
@@ -92,10 +104,10 @@ export default function ResumePage() {
       </Band>
 
       <Band title="skills" surface>
-        <dl className="grid gap-4 sm:grid-cols-2">
+        <dl className="grid break-inside-avoid gap-4 sm:grid-cols-2 print:grid-cols-1 print:gap-1">
           {stack.map((g) => (
-            <div key={g.label}>
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-accent">
+            <div key={g.label} className="print:flex print:items-baseline print:gap-4">
+              <dt className="w-20 shrink-0 font-mono text-[10px] uppercase tracking-wider text-accent">
                 {g.label}
               </dt>
               <dd className="mt-1 text-[13px] leading-6 text-muted">{g.items.join(" · ")}</dd>
@@ -105,9 +117,9 @@ export default function ResumePage() {
       </Band>
 
       <Band title="projects">
-        <ul className="space-y-3">
+        <ul className="space-y-3 print:space-y-1.5">
           {featuredProjects.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="break-inside-avoid">
               <p className="text-[14px]">
                 {p.title}
                 <span className="text-muted"> · {p.stack.join(", ")}</span>
@@ -119,7 +131,7 @@ export default function ResumePage() {
       </Band>
 
       <Band title="highlights" surface>
-        <ul className="space-y-2 text-[13.5px] leading-6 text-muted">
+        <ul className="space-y-2 text-[13.5px] leading-6 text-muted print:space-y-0">
           {highlights.map((h) => (
             <li key={h.title} className="flex gap-2.5">
               <span aria-hidden className="mt-[9px] size-1 shrink-0 rounded-full bg-accent" />

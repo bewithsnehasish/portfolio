@@ -1,6 +1,6 @@
 import github from "@/lib/data/github.json";
-import { getGitHubStats } from "@/lib/github";
 import { site } from "@/lib/data/profile";
+import { Heatmap } from "@/components/home/heatmap";
 import { ArrowUpRight, PullRequest } from "@/components/ui/icons";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -32,63 +32,60 @@ function monthLabels(weeks: { date: string }[][]) {
   });
 }
 
-export async function GitHubActivity() {
-  const stats = await getGitHubStats();
+const dayName = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function describe({ count, date }: { count: number; date: string }) {
+  const day = dayName.format(new Date(date));
+  if (count === 0) return `nothing on ${day}. touched grass`;
+  return `${count} contribution${count === 1 ? "" : "s"} on ${day}`;
+}
+
+export function GitHubActivity() {
   const labels = monthLabels(github.weeks);
 
   return (
     <div>
-      <div className="grid grid-cols-3 gap-px border border-line bg-line">
-        {[
-          { value: stats.repos, label: "repos" },
-          { value: stats.stars, label: "stars" },
-          { value: stats.followers, label: "followers" },
-        ].map((s) => (
-          <div key={s.label} className="bg-paper p-4 text-center">
-            <p className="font-display text-2xl leading-none">{s.value}</p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted">
-              {s.label}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-5 overflow-x-auto border border-line bg-paper p-4">
-        <div className="min-w-[660px]">
-          <div className="grid grid-flow-col auto-cols-[10px] gap-[2px] font-mono text-[9px] text-muted">
-            {labels.map((label, i) => (
-              <span key={i} className="whitespace-nowrap">
-                {label ?? ""}
-              </span>
+      <Heatmap
+        total={github.totalContributions}
+        legend={
+          <span className="hidden shrink-0 items-center gap-1 sm:flex">
+            less
+            {LEVEL_CLASS.map((c) => (
+              <span key={c} className={`size-[10px] ${c}`} />
             ))}
-          </div>
-          <div
-            role="img"
-            aria-label={`${github.totalContributions} GitHub contributions in the last year`}
-            className="mt-1.5 grid grid-flow-col grid-rows-[repeat(7,10px)] auto-cols-[10px] gap-[2px]"
-          >
-            {github.weeks.flatMap((week) =>
-              week.map((day) => (
-                <span
-                  key={day.date}
-                  title={`${day.count} contributions on ${day.date}`}
-                  className={`size-[10px] ${LEVEL_CLASS[level(day.count)]}`}
-                />
-              )),
-            )}
-          </div>
-          <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-muted">
-            <span>{github.totalContributions} contributions in the last year</span>
-            <span className="flex items-center gap-1">
-              less
-              {LEVEL_CLASS.map((c) => (
-                <span key={c} className={`size-[10px] ${c}`} />
-              ))}
-              more
+            more
+          </span>
+        }
+      >
+        <div className="grid auto-cols-fr grid-flow-col gap-[2px] font-mono text-[9px] text-muted">
+          {labels.map((label, i) => (
+            <span key={i} className="w-0 whitespace-nowrap">
+              {label ?? ""}
             </span>
-          </div>
+          ))}
         </div>
-      </div>
+        <div
+          role="img"
+          aria-label={`${github.totalContributions} GitHub contributions in the last year`}
+          className="mt-1.5 grid auto-cols-fr grid-flow-col grid-rows-7 gap-[2px]"
+        >
+          {github.weeks.flatMap((week) =>
+            week.map((day) => (
+              <span
+                key={day.date}
+                data-day={describe(day)}
+                data-level={level(day.count)}
+                className={`aspect-square transition-transform duration-150 hover:scale-150 ${LEVEL_CLASS[level(day.count)]}`}
+              />
+            )),
+          )}
+        </div>
+      </Heatmap>
 
       <div className="mt-6">
         <h3 className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted">

@@ -1,25 +1,24 @@
 "use client";
 
+import "lenis/dist/lenis.css";
+import type Lenis from "lenis";
 import { useEffect } from "react";
-import Lenis from "lenis";
 
-// Smooth scrolling for wheel and anchor navigation.
-// Visitors who ask for reduced motion keep the browser's native scrolling.
+// Smooth scrolling for mouse wheels and section links. It loads after the page
+// is up, and only for a mouse: phones already scroll smoothly on their own.
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, anchors: true });
-    let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      return;
+    }
+    let lenis: Lenis | undefined;
+    let gone = false;
+    import("lenis").then(({ default: Lenis }) => {
+      if (!gone) lenis = new Lenis({ autoRaf: true, anchors: true, stopInertiaOnNavigate: true });
+    });
     return () => {
-      cancelAnimationFrame(raf);
-      lenis.destroy();
+      gone = true;
+      lenis?.destroy();
     };
   }, []);
 

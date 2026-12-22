@@ -1,6 +1,6 @@
 import { Band } from "@/components/ui/band";
 import { PageHeader } from "@/components/ui/page-header";
-import { ProjectCard } from "@/components/ui/project-card";
+import { ProjectCard, projectLink } from "@/components/ui/project-card";
 import { archiveProjects, featuredProjects } from "@/lib/data/projects";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { site } from "@/lib/data/profile";
@@ -21,10 +21,10 @@ export default function ProjectsPage() {
         thousands of students to marketplaces and developer tooling.
       </PageHeader>
 
-      <Band title="selected" note="with a live product">
+      <Band title="selected" note="client and product work">
         <div className="grid gap-5 sm:grid-cols-2">
-          {featuredProjects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+          {featuredProjects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} eager={i < 2} />
           ))}
         </div>
       </Band>
@@ -41,9 +41,7 @@ export default function ProjectsPage() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <a
-                  href={p.live ?? p.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...projectLink(p)}
                   className="inline-flex items-center gap-1 text-[14px] transition-colors hover:text-accent"
                 >
                   {p.title} <ArrowUpRight className="size-3 opacity-60" />

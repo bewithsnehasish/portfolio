@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 // the grid, so moving the mouse (or tapping) lights up dots around it.
 
 const WORD = "bewithsnehasish";
+const SHORT_WORD = "sneh"; // the full handle is too fine to read on a phone
 const FRAME_MS = 1000 / 30;
 
 // Standard ordered-dither matrix, built recursively.
@@ -97,15 +98,16 @@ export function DitherWordmark() {
       off.height = rows;
       const offCtx = off.getContext("2d", { willReadFrequently: true });
       if (offCtx) {
+        const word = width < 520 ? SHORT_WORD : WORD;
         offCtx.font = `400 100px ${family}`;
-        const measured = offCtx.measureText(WORD).width || 400;
+        const measured = offCtx.measureText(word).width || 400;
         const byWidth = ((cols * 0.9) / measured) * 100;
         const fontSize = Math.min(byWidth, rows * 0.8);
         offCtx.font = `400 ${fontSize}px ${family}`;
         offCtx.textAlign = "center";
         offCtx.textBaseline = "alphabetic";
         offCtx.fillStyle = "#000";
-        offCtx.fillText(WORD, cols / 2, rows * 0.78);
+        offCtx.fillText(word, cols / 2, rows * 0.78);
         const pixels = offCtx.getImageData(0, 0, cols, rows).data;
         for (let i = 0; i < mask.length; i++) {
           mask[i] = pixels[i * 4 + 3] / 255;

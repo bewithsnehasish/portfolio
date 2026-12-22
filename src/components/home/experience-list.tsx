@@ -1,7 +1,6 @@
 import type { experience as Experience } from "@/lib/data/profile";
 import { education, experience } from "@/lib/data/profile";
 import { Chevron } from "@/components/ui/icons";
-import { Reveal } from "@/components/ui/reveal";
 
 type Job = (typeof Experience)[number];
 
@@ -59,8 +58,7 @@ function JobEntry({ job, open }: { job: Job; open: boolean }) {
   );
 }
 
-// A vertical timeline: the first three roles are visible, the rest sit in a
-// dropdown. Each visible entry fades in as it scrolls into view.
+// A vertical timeline: the first three roles are visible, the rest sit in a dropdown.
 export function ExperienceList() {
   const visible = experience.slice(0, 3);
   const more = experience.slice(3);
@@ -74,13 +72,13 @@ export function ExperienceList() {
 
       <div className="space-y-6">
         {visible.map((job, i) => (
-          <Reveal key={job.company} delay={i * 80} className="relative pl-6">
+          <div key={job.company} className="group/job relative pl-6">
             <span
               aria-hidden
-              className="absolute top-[7px] left-0 size-[7px] rounded-full border border-accent bg-paper"
+              className="absolute top-[7px] left-0 size-[7px] rounded-full border border-accent bg-paper transition-colors duration-300 group-hover/job:bg-accent group-has-[[open]]/job:bg-accent"
             />
             <JobEntry job={job} open={i === 0} />
-          </Reveal>
+          </div>
         ))}
 
         {more.length > 0 ? (
@@ -101,7 +99,7 @@ export function ExperienceList() {
           </details>
         ) : null}
 
-        <Reveal delay={160} className="relative pl-6">
+        <div className="relative pl-6">
           <span
             aria-hidden
             className="absolute top-[7px] left-0 size-[7px] rounded-full border border-line-strong bg-paper"
@@ -118,7 +116,7 @@ export function ExperienceList() {
           <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
             {education.place}
           </p>
-        </Reveal>
+        </div>
       </div>
     </div>
   );

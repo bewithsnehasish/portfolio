@@ -10,7 +10,7 @@ Live at [snehonweb.tech](https://snehonweb.tech) (domain configurable).
 - React 19 + TypeScript
 - Tailwind CSS v4
 - Instrument Serif, Geist and Geist Mono via `next/font`
-- No UI library, no analytics, one client component (the theme toggle)
+- No UI library and no analytics; client components only where something moves or responds
 
 ## Develop
 
@@ -39,16 +39,16 @@ portfolio/
 │  │  └─ icon.png           favicons (Next.js file conventions)
 │  ├─ components/
 │  │  ├─ layout/            header, footer, theme toggle + theme script
-│  │  ├─ home/              banner, animated dot field, avatar, stack tabs, GitHub activity
+│  │  ├─ home/              banner, talking avatar, project showcase, stack tabs, GitHub activity
 │  │  └─ ui/                reusable pieces: band, project card, page header, icons, clock, copy email
 │  └─ lib/
 │     ├─ data/              ALL content: profile.ts, projects.ts, github.json
-│     ├─ seo/               metadata helper + JSON-LD builders
-│     └─ github.ts          build-time GitHub stats
+│     └─ seo/               metadata helper + JSON-LD builders
 ├─ public/
 │  ├─ brand/                Open Graph image + app icons
 │  ├─ hero/                 avatar + static banner fallbacks
-│  └─ projects/             project screenshots
+│  ├─ projects/             project screenshots
+│  └─ snehasish-mandal-resume.pdf
 ├─ scripts/
 │  └─ refresh-github.mjs    regenerates github.json (run by the Action)
 └─ .github/workflows/
@@ -59,7 +59,7 @@ Next.js only treats files inside `src/app` as routes, so the SEO files (`sitemap
 
 ## SEO
 
-- Per-page metadata with canonicals and Open Graph/Twitter cards (`src/lib/page-metadata.ts`)
+- Per-page metadata with canonicals and Open Graph/Twitter cards (`src/lib/seo/metadata.ts`)
 - JSON-LD structured data for Person, WebSite and ProfilePage
 - `sitemap.xml`, `robots.txt` and a web manifest generated from the same data
 - Semantic sections, one `h1` per page, descriptive alt text
@@ -69,6 +69,13 @@ Next.js only treats files inside `src/app` as routes, so the SEO files (`sitemap
 
 Everything personal lives in `src/lib/data/profile.ts` and `src/lib/data/projects.ts`.
 The site URL comes from `NEXT_PUBLIC_SITE_URL` (see `.env.example`).
+
+The downloadable resume is a print of `/resume`. After changing those files, run `npm run dev`
+and make it again from PowerShell:
+
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --no-pdf-header-footer --print-to-pdf="$PWD\public\snehasish-mandal-resume.pdf" http://localhost:3000/resume
+```
 
 ## Deploy
 

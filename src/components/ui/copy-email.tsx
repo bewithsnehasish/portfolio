@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "@/components/ui/icons";
+import { play } from "@/lib/sound";
 
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -10,6 +11,7 @@ export function CopyEmail({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      play("copied");
       setTimeout(() => setCopied(false), 1600);
     } catch {
       window.location.href = `mailto:${email}`;
@@ -25,8 +27,16 @@ export function CopyEmail({ email }: { email: string }) {
         type="button"
         onClick={copy}
         aria-label={copied ? "Email copied" : "Copy email address"}
-        className="shrink-0 text-muted transition-colors hover:text-ink"
+        className="relative shrink-0 text-muted transition-colors hover:text-ink"
       >
+        {copied ? (
+          <span
+            aria-hidden
+            className="absolute bottom-full left-1/2 mb-1.5 -ml-8 w-16 animate-[pop_0.3s_ease-out] rounded-full bg-ink pt-0.5 pb-1 text-center font-note text-[19px] leading-none text-paper"
+          >
+            copied!
+          </span>
+        ) : null}
         {copied ? <Check className="size-3.5 text-accent" /> : <Copy className="size-3.5" />}
       </button>
     </span>

@@ -17,7 +17,7 @@ const base = {
 
 export function ArrowUpRight(props: IconProps) {
   return (
-    <svg {...base} {...props}>
+    <svg data-arrow="up-right" {...base} {...props}>
       <path d="M7 17 17 7" />
       <path d="M7 7h10v10" />
     </svg>
@@ -26,7 +26,7 @@ export function ArrowUpRight(props: IconProps) {
 
 export function ArrowLeft(props: IconProps) {
   return (
-    <svg {...base} {...props}>
+    <svg data-arrow="left" {...base} {...props}>
       <path d="M19 12H5" />
       <path d="m11 18-6-6 6-6" />
     </svg>
@@ -35,7 +35,7 @@ export function ArrowLeft(props: IconProps) {
 
 export function ArrowRight(props: IconProps) {
   return (
-    <svg {...base} {...props}>
+    <svg data-arrow="right" {...base} {...props}>
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
     </svg>
@@ -44,7 +44,7 @@ export function ArrowRight(props: IconProps) {
 
 export function ArrowUp(props: IconProps) {
   return (
-    <svg {...base} {...props}>
+    <svg data-arrow="up" {...base} {...props}>
       <path d="M12 19V5" />
       <path d="m6 11 6-6 6 6" />
     </svg>

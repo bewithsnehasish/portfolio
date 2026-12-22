@@ -21,7 +21,8 @@ export const personJsonLd = {
     "@type": "Organization",
     name: site.company,
   },
-  alumniOf: {
+  // Still studying there until 2027, so not "alumniOf" yet.
+  affiliation: {
     "@type": "CollegeOrUniversity",
     name: "Lovely Professional University",
   },

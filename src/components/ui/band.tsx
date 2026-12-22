@@ -1,4 +1,3 @@
-import { Reveal } from "@/components/ui/reveal";
 import { HandNote } from "@/components/ui/hand-note";
 
 type HandNoteProps = {
@@ -38,16 +37,18 @@ export function Band({
           <HandNote text={handNote.text} side={side} />
         </span>
       ) : null}
-      <div className="px-5 py-8 sm:px-7 sm:py-10">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-[30px] leading-none tracking-tight">{title}</h2>
+      <div className="rise px-5 py-8 sm:px-7 sm:py-10 print:px-0 print:py-3">
+        <div className="flex items-baseline justify-between gap-4 print:break-after-avoid">
+          <h2 className="font-display text-[30px] leading-none tracking-tight print:text-[20px] print:tracking-normal">
+            {title}
+          </h2>
           {note ? (
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-muted print:hidden">
               {note}
             </span>
           ) : null}
         </div>
-        <Reveal className="mt-5">{children}</Reveal>
+        <div className="mt-5 print:mt-2">{children}</div>
       </div>
     </section>
   );
