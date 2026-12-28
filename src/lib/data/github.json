@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-27",
-  "totalContributions": 250,
+  "fetchedAt": "2026-12-28",
+  "totalContributions": 227,
   "months": [
     {
       "name": "Dec",
@@ -1619,6 +1619,10 @@
     [
       {
         "date": "2026-12-27",
+        "count": 0
+      },
+      {
+        "date": "2026-12-28",
         "count": 0
       }
     ]
