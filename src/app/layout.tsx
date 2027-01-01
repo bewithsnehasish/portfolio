@@ -94,10 +94,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <SoundEffects />
         <SiteHeader />
-        <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col border-x border-dashed border-line print:max-w-none print:border-0">
-          <main id="top" className="flex-1">
-            {children}
-          </main>
+        <div className="dotted-margins flex flex-1 flex-col">
+          <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col border-x border-dashed border-line bg-paper print:max-w-none print:border-0">
+            <main id="top" className="flex-1">
+              {children}
+            </main>
+          </div>
         </div>
         <SiteFooter />
         <Cursor />

@@ -60,15 +60,6 @@ export function Mail(props: IconProps) {
   );
 }
 
-export function MapPin(props: IconProps) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z" />
-      <circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
-
 export function Sun(props: IconProps) {
   return (
     <svg {...base} {...props}>
@@ -98,14 +89,6 @@ export function LinkedIn(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden {...props}>
       <path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.2 20.5H3.5V9h3.7v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7c0-.9-.8-1.7-1.8-1.7Z" />
-    </svg>
-  );
-}
-
-export function X(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" width={16} height={16} fill="currentColor" aria-hidden {...props}>
-      <path d="M14.2 10.2 23 0h-2.1l-7.6 8.8L7.3 0H.3l9.2 13.3L.3 24h2l8-9.3 6.4 9.3h7l-9.5-13.8ZM11.4 13.5l-.9-1.3L3.1 1.6h3.2l6 8.5.9 1.3 7.7 11.1h-3.1l-6.4-9Z" />
     </svg>
   );
 }
@@ -176,11 +159,26 @@ export function Check(props: IconProps) {
   );
 }
 
-export function Clock(props: IconProps) {
+export function FileText(props: IconProps) {
   return (
     <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
+      <path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6" />
+    </svg>
+  );
+}
+
+export function Pause(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M8 5v14M16 5v14" strokeWidth={3.5} />
+    </svg>
+  );
+}
+
+export function Play(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M8 5v14l11-7z" fill="currentColor" />
     </svg>
   );
 }

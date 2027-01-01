@@ -38,15 +38,19 @@ portfolio/
 │  │  ├─ sitemap.ts         sitemap.xml
 │  │  └─ icon.png           favicons (Next.js file conventions)
 │  ├─ components/
-│  │  ├─ layout/            header, footer, theme toggle + theme script
-│  │  ├─ home/              banner, talking avatar, mini Sneh, project showcase, stack tabs, GitHub activity
+│  │  ├─ layout/            header with its prompt, footer, section dots, theme and sound toggles
+│  │  ├─ pixels/            the dotted wave, the footer journey, mini Sneh in the header, pixel icons
+│  │  ├─ home/              talking avatar, mini Sneh, project showcase, stack tabs, GitHub activity
 │  │  └─ ui/                reusable pieces: band, project card, page header, icons, clock, copy email
 │  └─ lib/
 │     ├─ data/              ALL content: profile.ts, projects.ts, github.json
+│     ├─ pixels.ts, loop.ts drawing helpers and the loop behind every animation
+│     ├─ journey.ts         the five places in the footer
 │     └─ seo/               metadata helper + JSON-LD builders
 ├─ public/
 │  ├─ brand/                Open Graph image + app icons
-│  ├─ hero/                 avatar + static banner fallbacks
+│  ├─ hero/                 avatar
+│  ├─ logos/                company logos, and tech.svg with every tech mark
 │  ├─ projects/             project screenshots
 │  └─ snehasish-mandal-resume.pdf
 ├─ scripts/

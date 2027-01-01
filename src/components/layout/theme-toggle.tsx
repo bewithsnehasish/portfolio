@@ -13,7 +13,7 @@ function flip() {
   root.style.colorScheme = next ? "dark" : "light";
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", next ? "#111110" : "#f4f1e9");
+    ?.setAttribute("content", next ? "#080706" : "#ffffff");
   localStorage.setItem("theme", next ? "dark" : "light");
 }
 
@@ -40,7 +40,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle color theme"
-      className="group grid size-8 place-items-center border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-ink"
+      className="group grid size-10 place-items-center text-muted transition-colors hover:text-ink md:size-9"
     >
       <Moon className="size-4 transition-transform duration-500 group-hover:-rotate-12 dark:hidden" />
       <Sun className="hidden size-4 transition-transform duration-500 group-hover:rotate-90 dark:block" />

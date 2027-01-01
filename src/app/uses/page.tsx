@@ -1,5 +1,7 @@
 import { Band } from "@/components/ui/band";
+import { PixelIcon } from "@/components/pixels/pixel-icon";
 import { PageHeader } from "@/components/ui/page-header";
+import { TechLogo } from "@/components/ui/tech-logo";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { site } from "@/lib/data/profile";
 import { ArrowUpRight } from "@/components/ui/icons";
@@ -50,7 +52,11 @@ const groups = [
 export default function UsesPage() {
   return (
     <>
-      <PageHeader eyebrow="uses" title="What I use">
+      <PageHeader
+        eyebrow="uses"
+        title="What I use"
+        icon={<PixelIcon name="uses" className="-mb-1.5 size-[72px] sm:-mb-2 sm:size-24" />}
+      >
         A short list of the software that survives on my machines. The long version
         lives in my dotfiles.
       </PageHeader>
@@ -66,9 +72,12 @@ export default function UsesPage() {
                 {g.items.map((i) => (
                   <div
                     key={i.name}
-                    className="flex items-baseline justify-between gap-3 border-b border-dashed border-line py-2"
+                    className="flex items-center justify-between gap-3 border-b border-dashed border-line py-2"
                   >
-                    <dt className="text-[14px]">{i.name}</dt>
+                    <dt className="flex items-center gap-2.5 text-[14px]">
+                      <TechLogo name={i.name} className="size-4" />
+                      {i.name}
+                    </dt>
                     <dd className="font-mono text-[12px] uppercase tracking-wider text-muted">
                       {i.note}
                     </dd>
@@ -80,7 +89,7 @@ export default function UsesPage() {
         </div>
       </Band>
 
-      <Band title="dotfiles" note="take a look" surface>
+      <Band title="dotfiles" note="take a look">
         <p className="text-[14px] leading-6 text-muted">
           My configs are public:{" "}
           <a

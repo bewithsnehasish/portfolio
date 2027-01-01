@@ -1,4 +1,5 @@
 import { Band } from "@/components/ui/band";
+import { PixelIcon } from "@/components/pixels/pixel-icon";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProjectCard, ProjectLink } from "@/components/ui/project-card";
 import { archiveProjects, featuredProjects } from "@/lib/data/projects";
@@ -19,7 +20,11 @@ const codeOnly = archiveProjects.filter((p) => !p.cover);
 export default function ProjectsPage() {
   return (
     <>
-      <PageHeader eyebrow="projects" title="Things I've shipped">
+      <PageHeader
+        eyebrow="projects"
+        title="Things I've shipped"
+        icon={<PixelIcon name="projects" className="-mb-1.5 size-[72px] sm:-mb-2 sm:size-24" />}
+      >
         Client work, products and experiments, from campus platforms used by tens of
         thousands of students to marketplaces and developer tooling.
       </PageHeader>
@@ -32,7 +37,7 @@ export default function ProjectsPage() {
         </div>
       </Band>
 
-      <Band title="archive" note="older work and code" surface handNote={{ text: "the rest of it" }}>
+      <Band title="archive" note="older work and code" handNote={{ text: "the rest of it" }}>
         <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
           {pictured.map((p) => (
             <ProjectCard key={p.slug} project={p} />

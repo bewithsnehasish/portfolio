@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TechLogo } from "@/components/ui/tech-logo";
 import { playNote } from "@/lib/sound";
 
 type Group = { label: string; items: string[] };
@@ -61,8 +62,8 @@ export function StackTabs({ groups }: { groups: Group[] }) {
             onMouseEnter={() => setActive(tab)}
             onFocus={() => setActive(tab)}
             onClick={() => setActive(tab)}
-            className={`px-2 py-1 font-mono text-[12px] uppercase tracking-wider transition-colors ${
-              active === tab ? "bg-ink text-paper" : "text-muted hover:text-ink"
+            className={`rounded-md px-2 py-1 font-mono text-[12px] uppercase tracking-wider transition-colors ${
+              active === tab ? "bg-accent-soft text-accent" : "text-muted hover:text-ink"
             }`}
           >
             {tab.toLowerCase()}
@@ -100,8 +101,9 @@ export function StackTabs({ groups }: { groups: Group[] }) {
                     playNote(i + 3);
                   }}
                   onPointerLeave={(event) => event.pointerType === "mouse" && setQuip(undefined)}
-                  className="border border-line bg-paper px-1.5 py-0.5 font-mono text-[12px] text-muted transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-ink"
+                  className="flex items-center gap-2 rounded-md border border-line bg-surface px-2 py-1 font-mono text-[12px] text-muted transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-ink"
                 >
+                  <TechLogo name={item} className="size-3.5" />
                   {item}
                 </li>
               ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent as Press } from "react";
-import type { News } from "@/lib/sneh";
+import { journey, type News } from "@/lib/sneh";
 import { play } from "@/lib/sound";
 
 type Stop = {
@@ -47,8 +47,8 @@ const LINES = {
 // What he makes of the things the mouse rests on. He says each one once.
 const REMARKS: [selector: string, line: string][] = [
   ["[aria-label='Say hi to Sneh']", "that's me, but taller."],
-  ["#intro a[href='#projects']", "that's a lot of chatting."],
-  ["#intro a[href='#experience']", "fewer coffee breaks, though."],
+  ["[data-ribbon]", "messy in, simple out."],
+  ["[data-journey]", "i've lived in all of these."],
   ["a[href='/projects/lpu-live']", "click it. good story."],
   ["#github [role='img']", "the gaps? i was busy."],
   ["a[href='/resume']", "one page. i counted."],
@@ -427,6 +427,7 @@ export function MiniSneh() {
         const seconds = Math.min((time - last) / 1000, 0.05);
         last = time;
         const age = time - since;
+        if (away) journey.waitUntil = time + 500;
         const side = spot(goal)?.side ?? 1;
         const { habit } = STOPS[goal];
         const benched = habit === "sit" || habit === "type";
@@ -738,6 +739,7 @@ export function MiniSneh() {
           const { left, right, top } = box.getBoundingClientRect();
           return { left, right, y: top + window.scrollY };
         });
+        shelves.push(...journey.roofs());
         const bottom = window.scrollY + window.innerHeight - 4;
         shelves.push({ left: 0, right: page, y: Math.max(bottom, at.y) });
         const most = figure() * 9;
@@ -1020,7 +1022,7 @@ export function MiniSneh() {
         {words.text ? (
           <span
             key={words.count}
-            className="absolute bottom-[142px] left-0 w-max max-w-[176px] -translate-x-1/2 group-data-down:bottom-[96px] max-xl:right-[-34px] max-xl:bottom-[82px] max-xl:left-auto max-xl:max-w-none max-xl:translate-x-0 max-xl:group-data-left:right-auto max-xl:group-data-left:left-[-34px] max-xl:group-data-down:bottom-[58px] group-data-low:right-11! group-data-low:bottom-12! group-data-low:left-auto! group-data-low:translate-x-0! group-data-low:group-data-left:right-auto! group-data-low:group-data-left:left-11!"
+            className="absolute bottom-[142px] left-0 w-max max-w-[176px] -translate-x-1/2 group-data-down:bottom-[96px] max-xl:right-[-34px] max-xl:bottom-[82px] max-xl:left-auto max-xl:max-w-none max-xl:translate-x-0 max-xl:group-data-left:right-auto max-xl:group-data-left:left-[-34px] max-xl:group-data-down:bottom-[58px] group-data-low:right-11! group-data-low:bottom-3! group-data-low:left-auto! group-data-low:translate-x-0! group-data-low:group-data-left:right-auto! group-data-low:group-data-left:left-11!"
           >
             <span className="relative block origin-bottom animate-[pop_0.3s_ease-out] rounded-2xl bg-ink px-3.5 py-1.5 text-center font-note text-[20px] leading-tight text-paper max-xl:origin-bottom-right max-xl:text-[18px] max-xl:group-data-left:origin-bottom-left max-xl:whitespace-nowrap">
               {words.text}

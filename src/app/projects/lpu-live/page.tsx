@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { Band } from "@/components/ui/band";
+import { PixelIcon } from "@/components/pixels/pixel-icon";
 import { PageHeader } from "@/components/ui/page-header";
+import { TechLogo } from "@/components/ui/tech-logo";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = pageMetadata({
@@ -32,6 +34,7 @@ export default function LpuLivePage() {
         parent={{ href: "/projects", label: "projects" }}
         eyebrow="lpu live"
         title="LPU Live"
+        icon={<PixelIcon name="chat" className="size-[72px] sm:size-24" />}
       >
         The campus chat app for Lovely Professional University, rebuilt by two students.
         Within a month of launch, 40,000+ students, teachers and staff were on it.
@@ -62,13 +65,13 @@ export default function LpuLivePage() {
           href="https://lpulive.lpu.in/"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent"
+          className="button mt-6"
         >
           open lpu live <ArrowUpRight className="size-3.5" />
         </a>
       </Band>
 
-      <Band title="why we built it" surface>
+      <Band title="why we built it">
         <div className="max-w-2xl space-y-3 text-[15px] leading-7 text-muted">
           <p>
             Every LPU student has wanted a better way to connect, work together and share
@@ -99,7 +102,7 @@ export default function LpuLivePage() {
         </div>
       </Band>
 
-      <Band title="under the hood" surface note="bare-metal linux" handNote={{ text: "no cloud here" }}>
+      <Band title="under the hood" note="bare-metal linux" handNote={{ text: "no cloud here" }}>
         <p className="max-w-2xl text-[15px] leading-7 text-muted">
           I ran it on physical Linux servers, not a managed host, so every layer was ours to
           set up.
@@ -110,6 +113,7 @@ export default function LpuLivePage() {
               key={name}
               className="group bg-paper p-4 transition-colors duration-300 hover:bg-surface"
             >
+              <TechLogo name={name} className="mb-3 size-5" />
               <h3 className="font-display text-[22px] leading-none tracking-tight">{name}</h3>
               <p className="mt-2 text-[13px] leading-5 text-muted">{job}</p>
               <p className="mt-3 font-note text-[19px] leading-none text-accent">{mine}</p>

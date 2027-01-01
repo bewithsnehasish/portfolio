@@ -1,4 +1,5 @@
 import { Band } from "@/components/ui/band";
+import { PixelIcon } from "@/components/pixels/pixel-icon";
 import { PageHeader } from "@/components/ui/page-header";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { education, experience, highlights, site, stack } from "@/lib/data/profile";
@@ -15,7 +16,11 @@ export const metadata = pageMetadata({
 export default function ResumePage() {
   return (
     <>
-      <PageHeader eyebrow="resume" title="Snehasish Mandal">
+      <PageHeader
+        eyebrow="resume"
+        title="Snehasish Mandal"
+        icon={<PixelIcon name="resume" className="size-[72px] sm:size-24" />}
+      >
         {site.role} · {site.location}
       </PageHeader>
 
@@ -55,13 +60,13 @@ export default function ResumePage() {
         <a
           href="/snehasish-mandal-resume.pdf"
           download
-          className="mt-6 inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent print:hidden"
+          className="button mt-6 print:hidden"
         >
           download pdf <ArrowUp className="size-3.5 rotate-180" />
         </a>
       </Band>
 
-      <Band title="experience" surface>
+      <Band title="experience">
         <div className="space-y-8 print:space-y-2">
           {experience.map((job) => (
             <article key={job.company} className="break-inside-avoid">
@@ -103,7 +108,7 @@ export default function ResumePage() {
         </div>
       </Band>
 
-      <Band title="skills" surface>
+      <Band title="skills">
         <dl className="grid break-inside-avoid gap-4 sm:grid-cols-2 print:grid-cols-1 print:gap-0">
           {stack.map((g) => (
             <div key={g.label} className="print:flex print:items-baseline print:gap-4">
@@ -133,7 +138,7 @@ export default function ResumePage() {
         </ul>
       </Band>
 
-      <Band title="highlights" surface>
+      <Band title="highlights">
         <ul className="space-y-2 text-[13.5px] leading-6 text-muted print:space-y-0 print:text-[11.5px] print:leading-[17px]">
           {highlights.map((h) => (
             <li key={h.title} className="flex gap-2.5">

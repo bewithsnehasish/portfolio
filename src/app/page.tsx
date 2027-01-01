@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Avatar } from "@/components/home/avatar";
-import { Banner } from "@/components/home/banner";
+import { Ribbon } from "@/components/pixels/ribbon";
 import { MiniSneh } from "@/components/home/mini-sneh";
+import { SectionDots } from "@/components/layout/section-dots";
 import { Band } from "@/components/ui/band";
 import { CopyEmail } from "@/components/ui/copy-email";
-import { LiveClock } from "@/components/ui/live-clock";
 import { StackTabs } from "@/components/home/stack-tabs";
 import { GitHubActivity } from "@/components/home/github-activity";
 import { ProjectShowcase } from "@/components/home/project-showcase";
@@ -16,38 +17,20 @@ import { highlights, site, stack } from "@/lib/data/profile";
 import { jsonLdScript, profilePageJsonLd } from "@/lib/seo/structured-data";
 import {
   ArrowUpRight,
-  Clock,
+  FileText,
   GitHub,
   LinkedIn,
   Mail,
-  MapPin,
-  X,
 } from "@/components/ui/icons";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const socials = [
-  { href: site.github, label: "GitHub", Icon: GitHub },
-  { href: site.linkedin, label: "LinkedIn", Icon: LinkedIn },
-  { href: site.x, label: "X", Icon: X },
-  { href: `mailto:${site.email}`, label: "Email", Icon: Mail },
-];
-
-const results = [
-  {
-    href: "#projects",
-    value: "40,000+",
-    unit: "users",
-    label: "on LPU Live in its first month",
-  },
-  {
-    href: "#experience",
-    value: "~75%",
-    unit: "less build time",
-    label: "at Optmyzr, after moving Webpack to Rspack",
-  },
+const links = [
+  { href: site.github, label: "GitHub", value: `@${site.githubHandle}`, Icon: GitHub },
+  { href: site.linkedin, label: "LinkedIn", value: "snehasishmandal-dev", Icon: LinkedIn },
+  { href: "/resume", label: "Resume", value: "one page, made to skim", Icon: FileText },
 ];
 
 export default function Home() {
@@ -59,17 +42,18 @@ export default function Home() {
       />
 
       <MiniSneh />
+      <SectionDots />
 
       {/* Hero */}
-      <section id="intro" aria-labelledby="intro-title" className="border-b border-dashed border-line">
-        <Banner />
-        <div className="px-5 sm:px-7">
-          <div className="relative z-10 -mt-12 flex flex-wrap items-end gap-4 sm:-mt-14 sm:gap-5">
-            <span className="absolute right-full top-2 mr-4 hidden xl:inline-flex">
-              <HandNote text="say hi" side="left" />
+      <section id="intro" aria-labelledby="intro-title" className="relative border-b border-dashed border-line">
+        <Ribbon />
+        <div className="pointer-events-none relative px-5 pt-[204px] sm:px-7 sm:pt-[248px]">
+          <div className="flex items-center gap-4 *:pointer-events-auto sm:gap-5">
+            <span className="absolute top-[92px] right-full mr-4 hidden xl:inline-flex">
+              <HandNote text={"messy in,\nsimple out"} side="left" />
             </span>
-            <Avatar className="size-24 rounded-xl border border-line shadow-[0_0_0_5px_var(--paper)] sm:size-28" />
-            <div className="min-w-0 flex-1 pb-0.5">
+            <Avatar className="size-20 rounded-xl border border-line sm:size-24" />
+            <div className="min-w-0 flex-1">
               <h1
                 id="intro-title"
                 className="font-display text-[34px] leading-none tracking-tight sm:text-[42px]"
@@ -77,70 +61,50 @@ export default function Home() {
                 Snehasish Mandal
               </h1>
               <p className="mt-2 font-mono text-[13px] text-muted">
-                {site.role} at {site.company}
+                {site.role} at {site.company}, {site.location}
               </p>
             </div>
-            <nav
-              aria-label="Elsewhere"
-              className="-mx-1.5 flex w-full items-center gap-2 text-muted sm:mx-0 sm:w-auto sm:gap-1"
-            >
-              {socials.map(({ href, label, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  aria-label={label}
-                  title={label}
-                  className="p-1.5 transition duration-200 hover:-translate-y-0.5 hover:text-ink"
-                >
-                  <Icon className="size-5 sm:size-4" />
-                </a>
-              ))}
-            </nav>
           </div>
 
-          <p className="mt-5 text-balance font-display text-[27px] leading-[1.12] tracking-tight sm:mt-6 sm:text-[34px]">
+          <p className="pointer-events-auto mt-5 text-balance font-display text-[27px] leading-[1.12] tracking-tight sm:mt-6 sm:text-[34px]">
             I build full stack web apps and run the Linux servers they live on.
           </p>
-
-          <ul className="mt-5 grid grid-cols-2 gap-px border border-line bg-line">
-            {results.map((r) => (
-              <li key={r.href} className="flex">
-                <a
-                  href={r.href}
-                  className="group relative flex-1 bg-paper p-4 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 after:ease-out hover:bg-surface hover:after:scale-x-100"
-                >
-                  <span className="block font-display text-[30px] leading-none tracking-tight sm:text-[40px]">
-                    <span className="text-accent">{r.value}</span> {r.unit}
-                  </span>
-                  <span className="mt-2 block text-[12.5px] leading-5 text-muted transition-colors group-hover:text-ink">
-                    {r.label}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <ul className="mt-5 grid gap-x-6 gap-y-2 pb-5 font-mono text-[12.5px] text-muted sm:grid-cols-2">
-            <li className="flex items-center gap-2">
-              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
-              B.Tech CSE, class of 2027
-            </li>
-            <li className="flex items-center gap-2">
-              <Clock className="size-3.5 shrink-0" />
-              <LiveClock />
-            </li>
-            <li className="flex items-center gap-2">
-              <MapPin className="size-3.5 shrink-0" />
-              {site.location}
-            </li>
-            <li className="flex min-w-0 items-center gap-2">
-              <Mail className="size-3.5 shrink-0" />
-              <CopyEmail email={site.email} />
-            </li>
-          </ul>
         </div>
+
+        <ul aria-label="Find me" className="mt-6 grid gap-px border-t border-dashed border-line bg-line sm:mt-7 sm:grid-cols-2">
+          {links.map(({ href, label, value, Icon }) => (
+            <li key={label} className="flex bg-paper">
+              <Link
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="tile group"
+              >
+                <span className="tile-icon">
+                  <Icon className="size-4.5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[14px] leading-5 font-medium">{label}</span>
+                  <span className="block truncate font-mono text-[12.5px] leading-5 text-muted">{value}</span>
+                </span>
+                <ArrowUpRight className="size-4 text-muted transition-colors group-hover:text-accent" />
+              </Link>
+            </li>
+          ))}
+          <li className="flex bg-paper">
+            <div className="tile">
+              <span className="tile-icon">
+                <Mail className="size-4.5" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] leading-5 font-medium">Email</span>
+                <span className="flex font-mono text-[12.5px] leading-5 text-muted">
+                  <CopyEmail email={site.email} />
+                </span>
+              </span>
+            </div>
+          </li>
+        </ul>
       </section>
 
       {/* About */}
@@ -148,11 +112,11 @@ export default function Home() {
         <div className="space-y-3 text-[15px] leading-7 text-muted">
           <p>
             I&apos;m a software engineer at Optmyzr, where I work across a{" "}
-            <InlineWord tech="react">
+            <InlineWord tech="React">
               React
             </InlineWord>{" "}
             and Redux front end and a{" "}
-            <InlineWord tech="csharp">
+            <InlineWord tech="C#">
               C#/.NET
             </InlineWord>{" "}
             back end. I care about small bundles, honest interfaces and code that is easy
@@ -162,19 +126,19 @@ export default function Home() {
             I&apos;m also studying computer science at Lovely Professional University,
             class of 2027. Along the way I&apos;ve shipped products for startups and NGOs,
             mostly in{" "}
-            <InlineWord tech="nextjs">
+            <InlineWord tech="Next.js">
               Next.js
             </InlineWord>{" "}
             and{" "}
-            <InlineWord tech="typescript">
+            <InlineWord tech="TypeScript">
               TypeScript
             </InlineWord>
             , and spent a lot of nights in{" "}
-            <InlineWord tech="linux">
+            <InlineWord tech="Arch Linux">
               Arch Linux
             </InlineWord>
             , Neovim and{" "}
-            <InlineWord tech="docker">
+            <InlineWord tech="Docker">
               Docker
             </InlineWord>
             .
@@ -189,7 +153,7 @@ export default function Home() {
       </Band>
 
       {/* Experience */}
-      <Band id="experience" title="experience" surface>
+      <Band id="experience" title="experience">
         <ExperienceList />
       </Band>
 
@@ -199,7 +163,7 @@ export default function Home() {
       </Band>
 
       {/* Stack */}
-      <Band id="stack" title="tech stack" surface handNote={{ text: "daily drivers" }}>
+      <Band id="stack" title="tech stack" handNote={{ text: "daily drivers" }}>
         <StackTabs groups={stack} />
       </Band>
 
@@ -222,7 +186,7 @@ export default function Home() {
       </Band>
 
       {/* GitHub */}
-      <Band id="github" title="github activity" note={`@${site.githubHandle}`} surface>
+      <Band id="github" title="github activity" note={`@${site.githubHandle}`}>
         <GitHubActivity />
       </Band>
 
@@ -238,7 +202,7 @@ export default function Home() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${site.email}`}
-            className="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent"
+            className="button"
           >
             say hello <ArrowUpRight className="size-3.5" />
           </a>
@@ -246,7 +210,7 @@ export default function Home() {
             href={site.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-muted transition-colors hover:border-ink hover:text-ink"
+            className="button button-quiet"
           >
             linkedin <ArrowUpRight className="size-3.5" />
           </a>

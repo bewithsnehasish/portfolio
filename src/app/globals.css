@@ -3,27 +3,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --paper: #f4f1e9;
-  --surface: #faf8f2;
-  --ink: #191813;
-  --muted: #6f6a5e;
-  --line: #ded7c7;
-  --line-strong: #c8c0ac;
-  --accent: #b8451b;
-  --accent-soft: #efd8cc;
-  --dot: #d8d1c0;
+  --paper: #ffffff;
+  --surface: #fdf9f5;
+  --ink: #17110d;
+  --muted: #6b6058;
+  --line: #efe4da;
+  --line-strong: #dccabb;
+  --accent: #c2410c;
+  --accent-soft: #fde6d6;
+  --dot: #e9dbce;
+
+  /* The keys in the header. */
+  --key-top: #ffffff;
+  --key-bottom: #f6eee7;
+  --key-side: #dccabb;
+  --key-edge: #e4d5c8;
+
+  /* The pixel scenes: from ember to cream, the same in both themes. */
+  --shade-1: #571e08;
+  --shade-2: #c43e0a;
+  --shade-3: #ff7a1a;
+  --shade-4: #ffb066;
+  --shade-5: #ffe9cf;
 }
 
 .dark {
-  --paper: #111110;
-  --surface: #181715;
-  --ink: #ece7dc;
-  --muted: #969082;
-  --line: #2a2721;
-  --line-strong: #3b372f;
-  --accent: #ff8a4c;
-  --accent-soft: #35231a;
-  --dot: #23211c;
+  --paper: #080706;
+  --surface: #0e0b09;
+  --ink: #fbf6f1;
+  --muted: #aa9f95;
+  --line: #2a1d14;
+  --line-strong: #4a3424;
+  --accent: #ff7a1a;
+  --accent-soft: #33190a;
+  --dot: #2a1e16;
+
+  --key-top: #2c231c;
+  --key-bottom: #1b1510;
+  --key-side: #0d0a08;
+  --key-edge: #3d2e23;
 }
 
 @theme inline {
@@ -64,9 +82,179 @@ body {
 }
 
 /* Dotted paper backdrop, used behind the hero and the sign-off. */
-.bg-dots {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* A pixel scene: one dot of the canvas becomes a square with a thin gap around it. */
+.pixels {
+  --gap: calc(var(--dot-size, 4) * 1px);
+  image-rendering: pixelated;
+  mask: conic-gradient(from 270deg at calc(var(--gap) - 1px) calc(var(--gap) - 1px), #000 90deg, transparent 0)
+    0 0 / var(--gap) var(--gap);
+}
+
+/* A key from a keyboard: it has a side, and it goes down when pressed. */
+.key {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: linear-gradient(var(--key-top), var(--key-bottom));
+  box-shadow:
+    inset 0 0 0 1px var(--key-edge),
+    0 3px 0 var(--key-side),
+    0 3px 0 1px var(--key-edge),
+    0 8px 14px -6px rgb(0 0 0 / 0.35);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    translate 0.12s ease-out,
+    box-shadow 0.12s ease-out,
+    color 0.2s ease;
+}
+@media (width < 48rem) {
+  .key {
+    height: 40px; /* easier to hit with a thumb */
+  }
+}
+.key:hover {
+  --key-edge: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.key:active {
+  translate: 0 2px;
+  box-shadow:
+    inset 0 0 0 1px var(--key-edge),
+    0 1px 0 var(--key-side),
+    0 1px 0 1px var(--key-edge);
+}
+button.key:active {
+  scale: 1;
+}
+
+/* A link that fills its cell in a grid. */
+.tile {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+
+  @media (width >= 40rem) {
+    padding-inline: 28px;
+  }
+  transition: background-color 0.2s ease;
+}
+a.tile:hover {
+  background: color-mix(in oklab, var(--accent) 7%, var(--paper));
+}
+.tile-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+/* The one thing to press. Its quiet sibling is for the second choice. */
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--paper);
+    font-family: var(--font-geist-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .button:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+  }
+  .button-quiet {
+    border-color: var(--line-strong);
+    background: transparent;
+    color: var(--muted);
+  }
+  .button-quiet:hover {
+    border-color: var(--accent);
+    background: transparent;
+    color: var(--ink);
+  }
+}
+
+/* The dotted line: mini Sneh runs along it in the header, and on other pages their icon
+   stands on it while a light passes by. */
+.rail {
+  position: absolute;
+  height: 2px;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--accent) 50%, var(--paper));
+  mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 6px);
+}
+.rail-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 180px;
+  background: linear-gradient(90deg, transparent, var(--ink), transparent);
+  translate: -180px 0;
+}
+
+/* Dots that fade out to the left, for the strips behind the section titles. */
+.halftone {
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent) 42%, transparent) 1.1px, transparent 1.6px) 0 0 /
+    7px 7px;
+  mask: linear-gradient(90deg, transparent 20%, #000 80%, var(--end, #000));
+}
+
+/* Faint dots on both sides of the column, where there is room for them. A background, not
+   a positioned box: mini Sneh is placed against the whole page. */
+@media screen and (width >= 80rem) {
+  .dotted-margins {
+    background:
+      linear-gradient(
+        90deg,
+        var(--paper) calc(50% - 630px),
+        transparent calc(50% - 430px) calc(50% + 430px),
+        var(--paper) calc(50% + 630px)
+      ),
+      radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 50% 0 / 14px 14px;
+  }
+}
+
+/* The veil behind the keys. It only shows once the page has scrolled. */
+.site-header {
+  isolation: isolate;
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -14px;
+  background: linear-gradient(var(--paper) 72%, transparent);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .site-header::before {
+    animation: veil linear both;
+    animation-timeline: scroll(root);
+    animation-range: 60px 220px;
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes fade-up {
@@ -141,7 +329,15 @@ body {
 .read-progress {
   display: none;
 }
+@keyframes glide {
+  to {
+    translate: 900px 0;
+  }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
+  .rail-lit::after {
+    animation: glide 7s linear infinite;
+  }
   @supports (animation-timeline: view()) {
     .rise {
       animation: rise linear both;
@@ -363,7 +559,7 @@ section h2::after {
     --ink: #191813;
     --muted: #4a463d;
     --line: #ded7c7;
-    --accent: #b8451b;
+    --accent: #c2410c;
     color-scheme: light !important; /* the theme script sets this inline */
   }
   * {

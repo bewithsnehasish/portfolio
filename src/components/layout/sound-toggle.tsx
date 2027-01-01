@@ -23,7 +23,7 @@ export function SoundToggle() {
       onClick={toggle}
       aria-label={enabled ? "Turn sound effects off" : "Turn sound effects on"}
       aria-pressed={enabled}
-      className="grid size-8 place-items-center border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-ink"
+      className="grid size-10 place-items-center text-muted transition-colors hover:text-ink md:size-9"
     >
       {enabled ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
     </button>

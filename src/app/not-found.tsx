@@ -1,25 +1,23 @@
 import Link from "next/link";
+import { Ribbon } from "@/components/pixels/ribbon";
+import { HandNote } from "@/components/ui/hand-note";
 
 export default function NotFound() {
   return (
-    <section className="bg-dots">
-      <div className="mx-auto flex w-full max-w-[960px] flex-col items-start px-6 py-24 sm:px-8 sm:py-32">
-        <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-muted">
-          error / 404
-        </p>
-        <h1 className="mt-4 font-display text-[clamp(3rem,9vw,6rem)] leading-[0.9] tracking-tight">
-          This page wandered
-          <br />
-          <span className="italic">off the map.</span>
+    <section className="relative">
+      <Ribbon unravel />
+      <div className="pointer-events-none relative px-5 pt-[236px] pb-16 *:pointer-events-auto sm:px-7 sm:pt-[300px] sm:pb-24">
+        <span className="absolute top-[150px] left-full ml-4 hidden xl:inline-flex">
+          <HandNote text={"simple in,\nmessy out"} side="right" />
+        </span>
+        <p className="font-mono text-[12px] tracking-wider text-muted uppercase">error / 404</p>
+        <h1 className="mt-3 font-display text-[clamp(2.6rem,9vw,5rem)] leading-[0.95] tracking-tight">
+          This page <span className="italic">unravelled.</span>
         </h1>
-        <p className="mt-6 max-w-md text-[15px] leading-7 text-muted">
-          The link is broken or the page moved. The rest of the site is still
-          here, though.
+        <p className="mt-4 max-w-md text-[15px] leading-7 text-muted">
+          The link is broken or the page moved. The rest of the site is still in one piece.
         </p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent"
-        >
+        <Link href="/" className="button mt-7">
           back home
         </Link>
       </div>
