@@ -33,7 +33,7 @@ export function Band({
         </span>
       ) : null}
       <div className="flex items-center gap-4 border-b border-dashed border-line bg-surface px-5 sm:px-7 print:break-after-avoid print:border-0 print:bg-transparent print:px-0 print:pt-2">
-        <h2 className="pt-3.5 pb-4 font-display text-[30px] leading-none tracking-tight print:p-0 print:text-[18px] print:tracking-normal">
+        <h2 className="pt-3.5 pb-4 after:bottom-2.5! font-display text-[30px] leading-none tracking-tight print:p-0 print:text-[18px] print:tracking-normal">
           {title}
         </h2>
         {/* The dots thin out to the left. Their lower edge is the bench mini Sneh sits on. */}
