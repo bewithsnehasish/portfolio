@@ -35,7 +35,6 @@ const QUIPS: Record<string, string> = {
   "Arch Linux": "i use arch, btw",
   i3: "mouse? what mouse",
   Neovim: "send help, can't exit",
-  "Windows 11": "when the app demands it",
 };
 
 // Hover (or click/focus) a category to filter the stack, like the reference site.
@@ -62,14 +61,14 @@ export function StackTabs({ groups }: { groups: Group[] }) {
             onMouseEnter={() => setActive(tab)}
             onFocus={() => setActive(tab)}
             onClick={() => setActive(tab)}
-            className={`px-2 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+            className={`px-2 py-1 font-mono text-[12px] uppercase tracking-wider transition-colors ${
               active === tab ? "bg-ink text-paper" : "text-muted hover:text-ink"
             }`}
           >
             {tab.toLowerCase()}
           </button>
         ))}
-        <span aria-hidden className="ml-auto font-mono text-[10px] italic text-muted">
+        <span aria-hidden className="ml-auto font-mono text-[12px] italic text-muted">
           (<span className="pointer-coarse:hidden">hover</span>
           <span className="hidden pointer-coarse:inline">tap</span> to play)
         </span>
@@ -79,7 +78,7 @@ export function StackTabs({ groups }: { groups: Group[] }) {
         {shown.map((group) => (
           <div key={group.label}>
             <div className="flex h-4 items-center gap-3">
-              <h3 className="font-mono text-[10px] uppercase tracking-wider text-accent">
+              <h3 className="font-mono text-[12px] uppercase tracking-wider text-accent">
                 {group.label}
               </h3>
               {quip?.group === group.label && quip.text ? (
@@ -101,7 +100,7 @@ export function StackTabs({ groups }: { groups: Group[] }) {
                     playNote(i + 3);
                   }}
                   onPointerLeave={(event) => event.pointerType === "mouse" && setQuip(undefined)}
-                  className="border border-line bg-paper px-1.5 py-0.5 font-mono text-[10.5px] text-muted transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-ink"
+                  className="border border-line bg-paper px-1.5 py-0.5 font-mono text-[12px] text-muted transition duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-ink"
                 >
                   {item}
                 </li>

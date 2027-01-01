@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent as KeyPress } from "react";
 import { flushSync } from "react-dom";
 import { site } from "@/lib/data/profile";
+import { tellSneh } from "@/lib/sneh";
 import { play } from "@/lib/sound";
 import { wipe } from "@/lib/wipe";
 
@@ -76,8 +77,10 @@ export function VimLine() {
   }, []);
 
   // Invite people once they scroll past the top, then step back after a while.
+  // Small screens have no margin to spare, so there the footer link is enough.
   useEffect(() => {
-    if (localStorage.getItem(HINT_KEY)) return;
+    const roomy = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+    if (!roomy || localStorage.getItem(HINT_KEY)) return;
     let timer = 0;
     const onScroll = () => {
       if (window.scrollY < 500) return;
@@ -111,6 +114,7 @@ export function VimLine() {
   };
   const comeBack = () => {
     play("on");
+    tellSneh("back");
     wipe(() => screen.current?.close(), TV_OFF, {
       duration: 500,
       easing: "ease-in",
@@ -150,7 +154,7 @@ export function VimLine() {
       <button
         type="button"
         onClick={start}
-        className="font-mono text-[11px] text-muted transition-colors hover:text-ink"
+        className="font-mono text-[12px] text-muted transition-colors hover:text-ink"
       >
         task: quit this site <Key>:</Key>
       </button>
@@ -165,11 +169,8 @@ export function VimLine() {
             <span className="block font-note text-[23px] leading-tight">
               task: quit this website
             </span>
-            <span className="mt-1 block font-mono text-[11px]">
-              <span className="pointer-coarse:hidden">
-                press <Key>:</Key> or click here
-              </span>
-              <span className="hidden pointer-coarse:inline">tap here to start</span>
+            <span className="mt-1 block font-mono text-[12px]">
+              press <Key>:</Key> or click here
             </span>
             <span aria-hidden className="absolute -bottom-1 left-6 size-3 rotate-45 bg-ink" />
           </button>
@@ -199,7 +200,7 @@ export function VimLine() {
             </p>
           ) : null}
           <form onSubmit={run} className="flex items-center">
-            <span aria-hidden className="bg-accent px-3 py-2.5 text-[11px] text-paper">
+            <span aria-hidden className="bg-accent px-3 py-2.5 text-[12px] text-paper">
               COMMAND
             </span>
             <span aria-hidden className="pl-3">
@@ -219,7 +220,7 @@ export function VimLine() {
               onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
               className="min-w-0 flex-1 bg-transparent py-2 caret-accent outline-none! placeholder:text-muted/50"
             />
-            <span aria-hidden className="hidden pr-4 text-[11px] text-muted sm:block">
+            <span aria-hidden className="hidden pr-4 text-[12px] text-muted sm:block">
               task: quit this website <Key>enter</Key> to run <Key>esc</Key> to give up
             </span>
           </form>

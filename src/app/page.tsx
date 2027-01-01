@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Avatar } from "@/components/home/avatar";
 import { Banner } from "@/components/home/banner";
 import { MiniSneh } from "@/components/home/mini-sneh";
@@ -12,11 +11,10 @@ import { ProjectShowcase } from "@/components/home/project-showcase";
 import { ExperienceList } from "@/components/home/experience-list";
 import { InlineWord } from "@/components/ui/inline-word";
 import { HandNote } from "@/components/ui/hand-note";
-import { featuredProjects } from "@/lib/data/projects";
+import { archiveProjects, featuredProjects } from "@/lib/data/projects";
 import { highlights, site, stack } from "@/lib/data/profile";
 import { jsonLdScript, profilePageJsonLd } from "@/lib/seo/structured-data";
 import {
-  ArrowRight,
   ArrowUpRight,
   Clock,
   GitHub,
@@ -150,11 +148,11 @@ export default function Home() {
         <div className="space-y-3 text-[15px] leading-7 text-muted">
           <p>
             I&apos;m a software engineer at Optmyzr, where I work across a{" "}
-            <InlineWord href="https://react.dev" tech="react">
+            <InlineWord tech="react">
               React
             </InlineWord>{" "}
             and Redux front end and a{" "}
-            <InlineWord href="https://dotnet.microsoft.com" tech="csharp">
+            <InlineWord tech="csharp">
               C#/.NET
             </InlineWord>{" "}
             back end. I care about small bundles, honest interfaces and code that is easy
@@ -164,19 +162,19 @@ export default function Home() {
             I&apos;m also studying computer science at Lovely Professional University,
             class of 2027. Along the way I&apos;ve shipped products for startups and NGOs,
             mostly in{" "}
-            <InlineWord href="https://nextjs.org" tech="nextjs">
+            <InlineWord tech="nextjs">
               Next.js
             </InlineWord>{" "}
             and{" "}
-            <InlineWord href="https://www.typescriptlang.org" tech="typescript">
+            <InlineWord tech="typescript">
               TypeScript
             </InlineWord>
             , and spent a lot of nights in{" "}
-            <InlineWord href="https://archlinux.org" tech="linux">
+            <InlineWord tech="linux">
               Arch Linux
             </InlineWord>
             , Neovim and{" "}
-            <InlineWord href="https://www.docker.com" tech="docker">
+            <InlineWord tech="docker">
               Docker
             </InlineWord>
             .
@@ -197,15 +195,7 @@ export default function Home() {
 
       {/* Projects */}
       <Band id="projects" title="projects" note="selected work" handNote={{ text: "stuff i built" }}>
-        <ProjectShowcase projects={featuredProjects} />
-        <p className="mt-6">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:text-ink"
-          >
-            all projects <ArrowRight className="size-3.5" />
-          </Link>
-        </p>
+        <ProjectShowcase projects={featuredProjects} archived={archiveProjects.map((p) => p.title)} />
       </Band>
 
       {/* Stack */}
@@ -216,20 +206,18 @@ export default function Home() {
       {/* Side quests */}
       <Band id="side-quests" title="side quests" note="outside work" handNote={{ text: "also me" }}>
         <ul className="grid gap-4 sm:grid-cols-2">
-          {highlights.map(({ title, detail, note }, i) =>
-            note ? (
-              <li
-                key={title}
-                className={`flex flex-col border border-line bg-surface p-4 transition duration-300 ease-out hover:-translate-y-1 hover:rotate-0 hover:border-line-strong ${
-                  i % 2 ? "-rotate-[0.7deg]" : "rotate-[0.7deg]"
-                }`}
-              >
-                <h3 className="font-display text-[23px] leading-none tracking-tight">{title}</h3>
-                <p className="mt-2 text-[13px] leading-5 text-muted">{detail}</p>
-                <p className="mt-auto pt-3 font-note text-[20px] leading-none text-accent">{note}</p>
-              </li>
-            ) : null,
-          )}
+          {highlights.map(({ title, detail, note }, i) => (
+            <li
+              key={title}
+              className={`flex flex-col border border-line bg-surface p-4 transition duration-300 ease-out hover:-translate-y-1 hover:rotate-0 hover:border-line-strong sm:last:odd:col-span-2 ${
+                i % 2 ? "-rotate-[0.7deg]" : "rotate-[0.7deg]"
+              }`}
+            >
+              <h3 className="font-display text-[23px] leading-none tracking-tight">{title}</h3>
+              <p className="mt-2 text-[13px] leading-5 text-muted">{detail}</p>
+              <p className="mt-auto pt-3 font-note text-[20px] leading-none text-accent">{note}</p>
+            </li>
+          ))}
         </ul>
       </Band>
 
@@ -250,7 +238,7 @@ export default function Home() {
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${site.email}`}
-            className="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent"
+            className="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-paper transition-colors hover:border-accent hover:bg-accent"
           >
             say hello <ArrowUpRight className="size-3.5" />
           </a>
@@ -258,7 +246,7 @@ export default function Home() {
             href={site.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:border-ink hover:text-ink"
+            className="inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 font-mono text-[12px] uppercase tracking-wider text-muted transition-colors hover:border-ink hover:text-ink"
           >
             linkedin <ArrowUpRight className="size-3.5" />
           </a>

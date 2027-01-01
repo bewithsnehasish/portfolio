@@ -121,6 +121,18 @@ body {
     transform: translateX(6px);
   }
 }
+@keyframes doze {
+  from,
+  to {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(16px, -34px) scale(1.5);
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0;
@@ -315,14 +327,6 @@ section h2::after {
   }
 }
 
-/* Small caps-ish mono label used by section headings. */
-.label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
 .link-underline {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -350,7 +354,7 @@ section h2::after {
 @media print {
   @page {
     size: A4;
-    margin: 13mm 15mm;
+    margin: 11mm 14mm;
   }
   :root,
   .dark {

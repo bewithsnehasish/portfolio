@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { Moon, Sun } from "@/components/ui/icons";
+import { tellSneh } from "@/lib/sneh";
 import { play } from "@/lib/sound";
 import { wipe } from "@/lib/wipe";
 
@@ -20,7 +21,9 @@ function flip() {
 // The icons are chosen with CSS, so there is no state to hydrate.
 export function ThemeToggle() {
   function toggle(event: MouseEvent<HTMLButtonElement>) {
-    play(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    play(next);
+    tellSneh(next);
     const box = event.currentTarget.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;

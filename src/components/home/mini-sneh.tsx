@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as Press } from "react";
+import type { News } from "@/lib/sneh";
 import { play } from "@/lib/sound";
 
 type Stop = {
@@ -12,15 +13,24 @@ type Stop = {
 };
 
 const STOPS: Stop[] = [
-  { id: "intro", line: "scroll, i'll follow. or poke me!", habit: "stand", along: 1, by: "fly" },
+  { id: "intro", line: "scroll, i'll follow. or pick me up!", habit: "stand", along: 1, by: "fly" },
   { id: "about", line: "this is the long version.", habit: "stand", along: 0.9, by: "jump" },
-  { id: "experience", line: "the day job.", habit: "sit", along: 0, by: "jump" },
+  { id: "experience", line: "the day job.", habit: "sit", along: 0.45, by: "jump" },
   { id: "projects", line: "i helped. a little.", habit: "type", along: 1, by: "fly" },
-  { id: "stack", line: "poke these. some talk back.", habit: "sit", along: 0, by: "fly" },
+  { id: "stack", line: "poke these. some talk back.", habit: "sit", along: 0.7, by: "fly" },
   { id: "side-quests", line: "look, no hands! ok, two hands.", habit: "headstand", along: 1, by: "jump" },
   { id: "github", line: "so many tiny squares.", habit: "sit", along: 0, by: "rope" },
   { id: "contact", line: "go on, say hi!", habit: "stand", along: 1, by: "fly" },
 ];
+
+type Mode =
+  | "hidden"
+  | "idle"
+  | "asleep"
+  | ("crouch" | "fly" | "land") // on his way to the next section
+  | ("giggle" | "shoe" | "slip" | "down" | "up") // poked
+  | ("held" | "toss") // picked up and thrown
+  | "cheer";
 
 // He reacts to where he is poked, like a certain talking cat.
 const LINES = {
@@ -29,7 +39,34 @@ const LINES = {
   belly: ["hehe, that tickles!", "stop, stop! haha.", "careful, i'm made of clay."],
   shoes: ["ow! not the shoes.", "hey, these are new."],
   asleep: ["five more minutes..."],
+  awake: ["i wasn't sleeping!", "huh? i'm up.", "just resting my eyes."],
+  held: ["hey! put me down.", "ooh, nice view up here.", "you know i can fly, right?"],
+  thrown: ["again! again!", "i meant to do that.", "10/10 landing."],
 };
+
+// What he makes of the things the mouse rests on. He says each one once.
+const REMARKS: [selector: string, line: string][] = [
+  ["[aria-label='Say hi to Sneh']", "that's me, but taller."],
+  ["#intro a[href='#projects']", "that's a lot of chatting."],
+  ["#intro a[href='#experience']", "fewer coffee breaks, though."],
+  ["a[href='/projects/lpu-live']", "click it. good story."],
+  ["#github [role='img']", "the gaps? i was busy."],
+  ["a[href='/resume']", "one page. i counted."],
+  ["a[href^='mailto:']", "do it. say hi!"],
+  ["a[href*='linkedin.com']", "yes! let's connect."],
+];
+
+// And of the things the visitor does.
+const NEWS: Record<News, string> = {
+  copied: "got it! now say hi.",
+  light: "ah! my eyes!",
+  dark: "much better.",
+  sound: "finally, some music!",
+  quiet: "ok. shh.",
+  back: "you came back!",
+};
+
+const NAP = 20_000; // how long the page has to be quiet before he dozes off
 
 const COLUMN = 860; // the page column's width
 const LEGS = 15; // where the knees and feet start in a pose
@@ -55,7 +92,8 @@ function dangle(angles: [number, number]) {
 }
 
 // A small clay version of Sneh. He drops in, says hi, then follows the page from
-// section to section, where the dashed line after each heading is his bench.
+// section to section, where the dashed line after each heading is his bench. He can
+// be poked, carried and thrown, and has opinions about what the visitor does.
 // Decorative, so screen readers skip him.
 export function MiniSneh() {
   const [words, setWords] = useState({ text: "", count: 0 });
@@ -67,13 +105,16 @@ export function MiniSneh() {
   const dust = useRef<HTMLSpanElement>(null);
   const stars = useRef<HTMLSpanElement>(null);
   const poke = useRef<(height: number) => void>(() => {});
+  const carry = useRef<(event: Press<HTMLElement>) => void>(() => {});
 
   useEffect(() => {
     let gone = false;
     let quiet = 0;
+    let hushed = 0; // when his last line will be gone
     let leave = () => {};
 
     const say = (text: string) => {
+      hushed = text ? performance.now() + 2800 : 0;
       setWords((last) => ({ text, count: last.count + 1 }));
       window.clearTimeout(quiet);
       quiet = window.setTimeout(() => setWords((last) => ({ ...last, text: "" })), 2800);
@@ -99,8 +140,7 @@ export function MiniSneh() {
       const at = { x: 0, y: 0 };
       const from = { x: 0, y: 0 };
       let mouse: { x: number; y: number } | null = null;
-      let mode: "hidden" | "crouch" | "fly" | "land" | "idle" | "giggle" | "shoe" | "slip" | "down" | "up" =
-        "hidden";
+      let mode: Mode = "hidden";
       let goal = 0;
       let since = 0; // when the current mode began
       let flight = {
@@ -114,13 +154,23 @@ export function MiniSneh() {
       const heading = { x: 0, y: 0 }; // his speed while flying, in pixels a second
       const flown: { x: number; y: number; length: number }[] = []; // his path, for the trail
       let topple = 1; // which way round he goes into a headstand
+      let pressed: { x: number; y: number } | null = null; // where the pointer took hold of him
+      const grip = { x: 0, y: 0 }; // and where it is now, on the screen
+      const toss = { x: 0, y: 0 }; // how fast he is carried or thrown, in pixels a second
+      let shelves: { left: number; right: number; y: number }[] = []; // what he can land on
+      let away = false; // somewhere he was dropped, so he has to fly home
+      let sway = 0; // how far he swings or tumbles
+      let swaySpeed = 0;
+      let squintUntil = 0;
+      let remarkTimer = 0;
+      const remarked = new Set<string>();
       let waveUntil = 0;
       let stirred = 0; // the last time the visitor did something
       let drawn = 0;
       let blinkAt = -1000;
       let pokes = 0; // in a row
       let pokedAt = 0;
-      const turns = { down: 0, up: 0, belly: 0, shoes: 0, asleep: 0 };
+      const turns = { down: 0, up: 0, belly: 0, shoes: 0, asleep: 0, awake: 0, held: 0, thrown: 0 };
       let frame = 0;
       let last = 0;
       let slow = 0;
@@ -269,7 +319,8 @@ export function MiniSneh() {
       function takeOff(time: number, next: number, onward = false) {
         const place = spot(next);
         if (!place) return;
-        const by = travel(next);
+        const by = away ? "fly" : travel(next);
+        away = false;
         goal = next;
         // If he was left behind off screen, he comes in from the nearest edge.
         if (!onward) {
@@ -329,7 +380,7 @@ export function MiniSneh() {
 
       // Back on his feet. The page may have moved on in the meantime.
       function settle(time: number) {
-        const here = wanted() === goal;
+        const here = wanted() === goal && !away;
         [mode, since] = [here ? "idle" : "crouch", time];
         return here;
       }
@@ -349,10 +400,15 @@ export function MiniSneh() {
         spoken.add(goal);
       }
 
+      // Right under the header there is no room above his head, so he talks sideways.
+      const placeBubble = () =>
+        root.current?.toggleAttribute("data-low", at.y - window.scrollY < figure() + 84);
+
       function pin(sink = 0, drift = 0) {
         if (!root.current || !canvas.current || !dust.current) return;
         const seat = now[SEAT] * HIPS * unit();
         root.current.style.transform = `translate(${at.x}px, ${at.y + seat}px)`;
+        placeBubble();
         dust.current.style.translate = `0 ${-seat}px`;
         const tall = now[TALL];
         canvas.current.style.transform = `translate(${drift}px, ${sink}px) scale(${2 - tall}, ${tall})`;
@@ -376,7 +432,7 @@ export function MiniSneh() {
         const benched = habit === "sit" || habit === "type";
         // He gets into position on the way down, so he lands already seated.
         const arriving = mode === "fly" && age > flight.time * FINAL[flight.by];
-        const home = arriving || ["land", "idle", "giggle", "shoe"].includes(mode);
+        const home = arriving || (!away && ["land", "idle", "giggle", "shoe", "asleep"].includes(mode));
         const seated = home && benched;
         const inverted = home && habit === "headstand";
         // Without a visitor around, he slowly comes to rest.
@@ -462,9 +518,9 @@ export function MiniSneh() {
             [mode, since] = ["land", time];
           }
         } else if (mode === "land") {
-          if (habit === "stand") target = POSES.crouch;
+          if (habit === "stand" || away) target = away && age > 220 ? POSES.waveOut : POSES.crouch;
           kick = 0.9;
-          if (age > 130 && settle(time)) greet(time);
+          if (age > (away ? 1300 : 130) && settle(time)) greet(time);
         } else if (mode === "giggle") {
           target = inverted ? target : POSES.giggle;
           roll = Math.sin(age / 36) * 0.06 * (1 - age / 1400);
@@ -500,9 +556,56 @@ export function MiniSneh() {
           flat = 1 - ease(u);
           lift = figure() * 0.5 * u * (1 - u);
           if (u === 1 && settle(time)) reply("up");
+        } else if (mode === "held") {
+          // He hangs from the pointer by both hands, feet trailing.
+          const to = { x: grip.x, y: grip.y + window.scrollY + GRIP * unit() };
+          const keep = Math.exp(-16 * seconds);
+          if (seconds) {
+            toss.x = toss.x * keep + ((to.x - at.x) / seconds) * (1 - keep);
+            toss.y = toss.y * keep + ((to.y - at.y) / seconds) * (1 - keep);
+          }
+          Object.assign(at, to);
+          target = [...POSES.hang];
+          const kicking = 0.1 * Math.sin(time / 110);
+          target[23] += kicking;
+          target[26] -= kicking;
+          turn = clamp(toss.x / 1400, -0.8, 0.8);
+          drift = Math.sin(sway) * unit();
+        } else if (mode === "toss") {
+          const before = at.y;
+          const edge = figure() * 0.3;
+          const page = document.documentElement.clientWidth;
+          toss.y += figure() * 15 * seconds;
+          at.x += toss.x * seconds;
+          at.y += toss.y * seconds;
+          if (at.x < edge || at.x > page - edge) {
+            at.x = clamp(at.x, edge, page - edge);
+            toss.x *= -0.6;
+            play("land");
+          }
+          sway -= (toss.x / figure()) * 1.3 * seconds;
+          target = POSES.fly;
+          turn = clamp(toss.x / 900, -1, 1);
+          const shelf = shelves
+            .filter(({ left, right, y }) => at.x > left && at.x < right && before <= y && at.y >= y)
+            .sort((a, b) => a.y - b.y)[0];
+          if (shelf) touchDown(time, shelf.y, side);
+        } else if (mode === "cheer") {
+          const u = clamp(age / 1000, 0, 1);
+          target = POSES.fly;
+          twirl = Math.PI * 2 * ease(clamp(u * 2, 0, 1));
+          lift = Math.abs(Math.sin(u * Math.PI * 2)) * figure() * 0.16;
+          if (u === 1) {
+            thud();
+            settle(time);
+          }
+        } else if (mode === "asleep") {
+          eyes = 0;
         } else if (time < waveUntil) {
           target = Math.floor(time / 170) % 2 ? POSES.waveIn : POSES.waveOut;
         }
+
+        if (time < squintUntil) eyes = Math.min(eyes, 0.14);
 
         target = [...target];
         const swing = now[SWING];
@@ -529,7 +632,8 @@ export function MiniSneh() {
 
         // Between things to do, his head follows the mouse, or bobs to a tune.
         let [gazeX, gazeY, tilt] = [home && mode !== "fly" ? -turn : 0, 0, 0];
-        if (mode === "idle" && time < waveUntil) tilt = -0.12;
+        if (mode === "asleep") [gazeY, tilt] = [0.34, 0.16];
+        else if (mode === "idle" && time < waveUntil) tilt = -0.12;
         else if (mode === "idle") {
           const eyes = at.y - window.scrollY - figure() * 0.55;
           const near = mouse && Math.hypot(mouse.x - at.x, mouse.y - eyes) < 260;
@@ -561,6 +665,15 @@ export function MiniSneh() {
         const round = lean - bank;
         bank += Math.atan2(Math.sin(round), Math.cos(round)) * (1 - Math.exp(-9 * seconds));
         if (flat) roll = side * flat * (Math.PI / 2);
+        if (mode !== "toss") {
+          // Carried, he swings like a pendulum. Otherwise he quickly finds his balance.
+          const held = mode === "held";
+          const trailing = held ? clamp(-toss.x / 1000, -0.9, 0.9) : 0;
+          swaySpeed += ((trailing - sway) * (held ? 70 : 130) - swaySpeed * (held ? 4 : 16)) * seconds;
+          sway += swaySpeed * seconds;
+          busy ||= Math.abs(sway) + Math.abs(swaySpeed) > 0.01;
+        }
+        roll += sway;
         const sink = (flat * 0.62 - Math.abs(now[TOPSY]) * 0.06) * unit() - lift;
         const body = { yaw: now[TURN] + twirl, roll: roll + bank + now[TOPSY] * Math.PI };
         const floor = flat ? 0.1 - at.y / unit() : -Infinity;
@@ -572,6 +685,7 @@ export function MiniSneh() {
         if (busy && swaying && time - drawn < 25) return;
         drawn = time;
         root.current?.toggleAttribute("data-down", mode === "down");
+        root.current?.toggleAttribute("data-asleep", mode === "asleep");
         [...(stars.current?.children ?? [])].forEach((star, i) => {
           const spin = time / 260 + (i * Math.PI * 2) / 3;
           const x = (side * -0.55 + Math.cos(spin) * 0.42) * unit();
@@ -593,6 +707,55 @@ export function MiniSneh() {
         if (frame || still || mode === "hidden") return;
         last = performance.now();
         frame = requestAnimationFrame(step);
+      }
+
+      // Free to react to something: here, and not in the middle of anything.
+      const free = () => (still || mode === "idle") && onScreen();
+
+      function rouse() {
+        if (mode !== "asleep") return false;
+        [mode, since] = ["idle", performance.now()];
+        speed[TALL] = 5;
+        wake();
+        return true;
+      }
+
+      function pickUp() {
+        [mode, since, away, waveUntil] = ["held", performance.now(), true, 0];
+        Object.assign(toss, { x: 0, y: 0 });
+        if (trail.current) trail.current.style.opacity = "0";
+        root.current?.toggleAttribute("data-left", grip.x < document.documentElement.clientWidth / 2);
+        reply("held");
+        play("pop");
+        wake();
+      }
+
+      // Whatever is below him when he is let go can catch him, or else the screen's edge.
+      function letGo() {
+        const page = document.documentElement.clientWidth;
+        const boxes = document.querySelectorAll("[data-bench], #projects article, #side-quests li");
+        shelves = [...boxes].map((box) => {
+          const { left, right, top } = box.getBoundingClientRect();
+          return { left, right, y: top + window.scrollY };
+        });
+        const bottom = window.scrollY + window.innerHeight - 4;
+        shelves.push({ left: 0, right: page, y: Math.max(bottom, at.y) });
+        const most = figure() * 9;
+        Object.assign(toss, { x: clamp(toss.x, -most, most), y: clamp(toss.y, -most, most) });
+        [mode, since, swaySpeed] = ["toss", performance.now(), 0];
+        play("whoosh");
+      }
+
+      // A hard landing knocks him over. After a soft one he wants another go.
+      function touchDown(time: number, y: number, side: number) {
+        const hard = Math.abs(toss.x) > figure() * 4 || toss.y > figure() * 9;
+        at.y = y;
+        // Carry on from the angle he lands at, the shorter way round.
+        const angle = sway - (hard ? (side * Math.PI) / 2 : 0);
+        sway = Math.atan2(Math.sin(angle), Math.cos(angle));
+        thud();
+        reply(hard ? "down" : "thrown");
+        [mode, since] = [hard ? "down" : "land", time];
       }
 
       // Without motion he is simply there, in the section you are reading.
@@ -623,6 +786,8 @@ export function MiniSneh() {
           return;
         }
         stirred = performance.now();
+        placeBubble();
+        rouse();
         if (mode !== "idle") return;
         if (wanted() === goal) {
           if (STOPS[goal].habit !== "stand" && onScreen()) wake();
@@ -642,7 +807,7 @@ export function MiniSneh() {
           canvas.current.style.width = canvas.current.style.height = size;
         }
         if (still) return standStill();
-        if (mode !== "idle") return;
+        if (mode !== "idle" && mode !== "asleep") return;
         const home = spot(goal);
         if (home) Object.assign(at, { x: home.x, y: home.y });
         showLedge(goal);
@@ -655,19 +820,67 @@ export function MiniSneh() {
         if (event.pointerType !== "mouse") return;
         mouse = { x: event.clientX, y: event.clientY };
         stirred = performance.now();
+        if (rouse()) reply("awake");
         if (mode === "idle" && onScreen()) wake();
+      }
+
+      // Passing over something is not interest, so the mouse has to rest there a moment.
+      function onHover({ target, pointerType }: PointerEvent) {
+        window.clearTimeout(remarkTimer);
+        if (pointerType !== "mouse" || !(target instanceof Element)) return;
+        const remark = REMARKS.find(([selector]) => !remarked.has(selector) && target.closest(selector));
+        if (!remark) return;
+        remarkTimer = window.setTimeout(() => {
+          if (performance.now() < hushed || !free() || !target.matches(":hover")) return;
+          remarked.add(remark[0]);
+          say(remark[1]);
+          speed[TALL] = 4;
+          wake();
+        }, 350);
+      }
+
+      function onNews(event: Event) {
+        const news = (event as CustomEvent<News>).detail;
+        rouse();
+        if (!free()) return;
+        const time = performance.now();
+        stirred = time;
+        say(NEWS[news]);
+        if (still) return;
+        if (news === "light") squintUntil = time + 1600;
+        if (news === "copied" || news === "back") [mode, since] = ["cheer", time];
+        else speed[TALL] = 4;
+        wake();
       }
 
       const blink = window.setInterval(() => {
         if (mode !== "idle" || document.hidden || !onScreen()) return;
         blinkAt = performance.now();
+        if (blinkAt - stirred > NAP) [mode, since] = ["asleep", blinkAt];
         wake();
       }, 4200);
+
+      // A press that moves picks him up, even out of the air. One that doesn't is a poke.
+      carry.current = ({ type, pointerId, currentTarget, clientX: x, clientY: y }) => {
+        if (still || mode === "hidden") return;
+        Object.assign(grip, { x, y });
+        stirred = performance.now();
+        if (type === "pointerdown") {
+          pressed = { x, y };
+          currentTarget.setPointerCapture(pointerId);
+        } else if (type === "pointermove") {
+          if (pressed && mode !== "held" && Math.hypot(x - pressed.x, y - pressed.y) > 8) pickUp();
+        } else {
+          pressed = null;
+          if (mode === "held") letGo();
+        }
+      };
 
       // Height is where he was poked: 0 at the top of his hair, 1 at his soles.
       poke.current = (height) => {
         const time = performance.now();
         stirred = time;
+        rouse();
         if (now[TOPSY]) height = Math.abs(now[TOPSY]) > 0.5 ? 1 - height : height;
         if (still) return reply("belly");
         if (mode === "down") {
@@ -719,12 +932,17 @@ export function MiniSneh() {
       sizes.observe(document.body);
       window.addEventListener("scroll", afterScroll, { passive: true });
       window.addEventListener("pointermove", onPointer, { passive: true });
+      window.addEventListener("pointerover", onHover, { passive: true });
+      window.addEventListener("sneh", onNews);
       return () => {
         cancelAnimationFrame(frame);
         window.clearInterval(blink);
+        window.clearTimeout(remarkTimer);
         sizes.disconnect();
         window.removeEventListener("scroll", afterScroll);
         window.removeEventListener("pointermove", onPointer);
+        window.removeEventListener("pointerover", onHover);
+        window.removeEventListener("sneh", onNews);
       };
     }
 
@@ -775,23 +993,38 @@ export function MiniSneh() {
             </span>
           ))}
         </span>
+        <span className="hidden font-note text-[22px] leading-none text-accent group-data-asleep:block max-xl:text-[17px]">
+          {[0, 1, 2].map((z) => (
+            <span
+              key={z}
+              style={{ animationDelay: `${z * 0.9}s` }}
+              className="absolute bottom-[112px] left-5 animate-[doze_2.7s_ease-out_infinite_backwards] max-xl:bottom-[64px] max-xl:left-3"
+            >
+              z
+            </span>
+          ))}
+        </span>
         <button
           type="button"
           tabIndex={-1}
+          onPointerDown={(event) => carry.current(event)}
+          onPointerMove={(event) => carry.current(event)}
+          onPointerUp={(event) => carry.current(event)}
+          onPointerCancel={(event) => carry.current(event)}
           onClick={(event) => {
             const box = event.currentTarget.getBoundingClientRect();
             poke.current((event.clientY - box.top) / box.height);
           }}
-          className="pointer-events-auto absolute bottom-0 -left-7 h-32 w-14 group-data-down:-left-16 group-data-down:h-14 group-data-down:w-32 max-xl:-left-4 max-xl:h-[72px] max-xl:w-8 max-xl:group-data-down:-left-9 max-xl:group-data-down:h-8 max-xl:group-data-down:w-18"
+          className="pointer-events-auto absolute bottom-0 -left-7 h-32 touch-none w-14 group-data-down:-left-16 group-data-down:h-14 group-data-down:w-32 max-xl:-left-4 max-xl:h-[72px] max-xl:w-8 max-xl:group-data-down:-left-9 max-xl:group-data-down:h-8 max-xl:group-data-down:w-18"
         />
         {words.text ? (
           <span
             key={words.count}
-            className="absolute bottom-[142px] left-0 w-max max-w-[176px] -translate-x-1/2 group-data-down:bottom-[96px] max-xl:right-[-34px] max-xl:bottom-[82px] max-xl:left-auto max-xl:max-w-none max-xl:translate-x-0 max-xl:group-data-left:right-auto max-xl:group-data-left:left-[-34px] max-xl:group-data-down:bottom-[58px]"
+            className="absolute bottom-[142px] left-0 w-max max-w-[176px] -translate-x-1/2 group-data-down:bottom-[96px] max-xl:right-[-34px] max-xl:bottom-[82px] max-xl:left-auto max-xl:max-w-none max-xl:translate-x-0 max-xl:group-data-left:right-auto max-xl:group-data-left:left-[-34px] max-xl:group-data-down:bottom-[58px] group-data-low:right-11! group-data-low:bottom-12! group-data-low:left-auto! group-data-low:translate-x-0! group-data-low:group-data-left:right-auto! group-data-low:group-data-left:left-11!"
           >
             <span className="relative block origin-bottom animate-[pop_0.3s_ease-out] rounded-2xl bg-ink px-3.5 py-1.5 text-center font-note text-[20px] leading-tight text-paper max-xl:origin-bottom-right max-xl:text-[18px] max-xl:group-data-left:origin-bottom-left max-xl:whitespace-nowrap">
               {words.text}
-              <span className="absolute -bottom-1 left-1/2 -ml-1.5 size-3 rotate-45 bg-ink max-xl:right-7 max-xl:left-auto max-xl:group-data-left:right-auto max-xl:group-data-left:left-[34px]" />
+              <span className="absolute -bottom-1 left-1/2 -ml-1.5 size-3 rotate-45 bg-ink group-data-low:hidden max-xl:right-7 max-xl:left-auto max-xl:group-data-left:right-auto max-xl:group-data-left:left-[34px]" />
             </span>
           </span>
         ) : null}

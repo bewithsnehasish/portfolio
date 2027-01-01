@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "@/components/ui/icons";
+import { tellSneh } from "@/lib/sneh";
 import { play } from "@/lib/sound";
 
 export function CopyEmail({ email }: { email: string }) {
@@ -12,6 +13,7 @@ export function CopyEmail({ email }: { email: string }) {
       await navigator.clipboard.writeText(email);
       setCopied(true);
       play("copied");
+      tellSneh("copied");
       setTimeout(() => setCopied(false), 1600);
     } catch {
       window.location.href = `mailto:${email}`;

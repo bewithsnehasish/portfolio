@@ -41,13 +41,6 @@ const graphqlRes = await fetch("https://api.github.com/graphql", {
 if (!graphqlRes.ok) throw new Error(`GraphQL ${graphqlRes.status}: ${await graphqlRes.text()}`);
 const cal = (await graphqlRes.json()).data.user.contributionsCollection.contributionCalendar;
 
-const prsRes = await fetch(
-  `https://api.github.com/search/issues?q=${encodeURIComponent(`author:${LOGIN} type:pr`)}&sort=created&order=desc&per_page=6`,
-  { headers },
-);
-if (!prsRes.ok) throw new Error(`Search ${prsRes.status}: ${await prsRes.text()}`);
-const prs = (await prsRes.json()).items;
-
 const data = {
   fetchedAt: new Date().toISOString().slice(0, 10),
   totalContributions: cal.totalContributions,
@@ -55,16 +48,7 @@ const data = {
   weeks: cal.weeks.map((w) =>
     w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })),
   ),
-  pullRequests: prs.map((p) => ({
-    number: p.number,
-    title: p.title,
-    repository: p.repository_url.replace("https://api.github.com/repos/", ""),
-    url: p.html_url,
-    state: p.pull_request?.merged_at ? "merged" : p.state,
-  })),
 };
 
 writeFileSync("src/lib/data/github.json", JSON.stringify(data, null, 2) + "\n");
-console.log(
-  `wrote github.json: ${data.totalContributions} contributions, ${data.pullRequests.length} PRs`,
-);
+console.log(`wrote github.json: ${data.totalContributions} contributions`);

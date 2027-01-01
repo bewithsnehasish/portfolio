@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "", priority: 1 },
     { path: "/projects", priority: 0.8 },
+    { path: "/projects/lpu-live", priority: 0.8 },
     { path: "/resume", priority: 0.7 },
     { path: "/uses", priority: 0.5 },
   ];

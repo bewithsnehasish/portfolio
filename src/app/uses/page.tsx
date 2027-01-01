@@ -59,7 +59,7 @@ export default function UsesPage() {
         <div className="space-y-7">
           {groups.map((g) => (
             <div key={g.label}>
-              <h2 className="font-mono text-[10px] uppercase tracking-wider text-accent">
+              <h2 className="font-mono text-[12px] uppercase tracking-wider text-accent">
                 {g.label}
               </h2>
               <dl className="mt-2 grid gap-x-4 sm:grid-cols-2">
@@ -69,7 +69,7 @@ export default function UsesPage() {
                     className="flex items-baseline justify-between gap-3 border-b border-dashed border-line py-2"
                   >
                     <dt className="text-[14px]">{i.name}</dt>
-                    <dd className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                    <dd className="font-mono text-[12px] uppercase tracking-wider text-muted">
                       {i.note}
                     </dd>
                   </div>
@@ -115,7 +115,7 @@ export default function UsesPage() {
           href={site.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:text-ink"
+          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-muted transition-colors hover:text-ink"
         >
           all repositories <ArrowUpRight className="size-3" />
         </a>

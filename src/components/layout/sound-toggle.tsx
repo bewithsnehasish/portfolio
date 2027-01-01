@@ -2,6 +2,7 @@
 
 import { useSoundEnabled } from "@/components/layout/sound-effects";
 import { Volume2, VolumeX } from "@/components/ui/icons";
+import { tellSneh } from "@/lib/sneh";
 import { play } from "@/lib/sound";
 
 // Turns the UI sound kit on or off; the choice is remembered.
@@ -13,6 +14,7 @@ export function SoundToggle() {
     localStorage.setItem("sound", next ? "on" : "off");
     window.dispatchEvent(new CustomEvent("soundchange"));
     play("light"); // stays silent when sound was just turned off
+    tellSneh(next ? "sound" : "quiet");
   }
 
   return (

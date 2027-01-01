@@ -1,6 +1,6 @@
 import { Band } from "@/components/ui/band";
 import { PageHeader } from "@/components/ui/page-header";
-import { ProjectCard, projectLink } from "@/components/ui/project-card";
+import { ProjectCard, ProjectLink } from "@/components/ui/project-card";
 import { archiveProjects, featuredProjects } from "@/lib/data/projects";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { site } from "@/lib/data/profile";
@@ -12,6 +12,9 @@ export const metadata = pageMetadata({
     "Products and open-source projects by Snehasish Mandal: LPU Live, GradGlobe, PaddleLift, Hamara Basket Bazaar, Manavta Nursery and more.",
   path: "/projects",
 });
+
+const pictured = archiveProjects.filter((p) => p.cover);
+const codeOnly = archiveProjects.filter((p) => !p.cover);
 
 export default function ProjectsPage() {
   return (
@@ -29,26 +32,31 @@ export default function ProjectsPage() {
         </div>
       </Band>
 
-      <Band title="archive" note="code and configs" surface handNote={{ text: "the rest of it" }}>
-        <ul>
-          {archiveProjects.map((p, i) => (
+      <Band title="archive" note="older work and code" surface handNote={{ text: "the rest of it" }}>
+        <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+          {pictured.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
+        <ul className="mt-8 border-t border-dashed border-line">
+          {codeOnly.map((p, i) => (
             <li
               key={p.slug}
               className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-dashed border-line py-3 last:border-0"
             >
               <div className="flex min-w-0 items-baseline gap-3">
-                <span className="font-mono text-[10px] text-muted">
+                <span className="font-mono text-[12px] text-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <a
-                  {...projectLink(p)}
+                <ProjectLink
+                  project={p}
                   className="inline-flex items-center gap-1 text-[14px] transition-colors hover:text-accent"
                 >
                   {p.title} <ArrowUpRight className="size-3 opacity-60" />
-                </a>
-                <span className="truncate text-[12.5px] text-muted">{p.tagline}</span>
+                </ProjectLink>
+                <span className="text-[12.5px] text-muted">{p.tagline}</span>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+              <span className="font-mono text-[12px] uppercase tracking-wider text-muted">
                 {p.stack.join(" · ")}
               </span>
             </li>

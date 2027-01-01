@@ -27,14 +27,22 @@ function JobEntry({ job, open }: { job: Job; open: boolean }) {
           <span className="flex items-center gap-2">
             <CompanyMark logo={"logo" in job ? job.logo : undefined} />
             <span className="text-[15px] text-ink">{job.company}</span>
-            <span className="font-mono text-[9px] uppercase tracking-wider text-muted">
+            <span className="font-mono text-[12px] uppercase tracking-wider text-muted">
               {job.kind}
             </span>
           </span>
           <span className="mt-0.5 block text-[14px] text-muted">
             {job.role}
-            <span className="sm:hidden"> · {job.period}</span>
+            <span className="sm:hidden">
+              {" "}
+              · <span className="whitespace-nowrap">{job.period}</span>
+            </span>
           </span>
+          {"headline" in job ? (
+            <span className="mt-1 block text-[13.5px] leading-6 text-ink group-open:hidden">
+              {job.headline}
+            </span>
+          ) : null}
         </span>
         <span className="hidden shrink-0 font-mono text-[12px] text-muted sm:block">
           {job.period}
@@ -50,7 +58,7 @@ function JobEntry({ job, open }: { job: Job; open: boolean }) {
             </li>
           ))}
         </ul>
-        <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+        <p className="mt-2 font-mono text-[12px] uppercase tracking-wider text-muted">
           {job.location}
         </p>
       </div>
@@ -83,7 +91,7 @@ export function ExperienceList() {
 
         {more.length > 0 ? (
           <details className="group relative pl-6">
-            <summary className="flex cursor-pointer list-none items-center gap-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-3 py-1 font-mono text-[12px] uppercase tracking-wider text-muted transition-colors hover:text-ink [&::-webkit-details-marker]:hidden">
               <span
                 aria-hidden
                 className="absolute top-[9px] left-0 size-[7px] rounded-full border border-line-strong bg-paper"
@@ -109,11 +117,11 @@ export function ExperienceList() {
               <p className="text-[15px]">{education.school}</p>
               <p className="text-[14px] text-muted">{education.degree}</p>
             </div>
-            <span className="font-mono text-[11px] text-muted">
+            <span className="font-mono text-[12px] text-muted">
               {education.period} · {education.detail}
             </span>
           </div>
-          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+          <p className="mt-0.5 font-mono text-[12px] uppercase tracking-wider text-muted">
             {education.place}
           </p>
         </div>

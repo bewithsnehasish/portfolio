@@ -62,7 +62,7 @@ export const stack: StackGroup[] = [
   },
   {
     label: "Data",
-    items: ["PostgreSQL", "MongoDB", "Supabase", "SQL"],
+    items: ["PostgreSQL", "MongoDB", "Supabase"],
   },
   {
     label: "Tools",
@@ -76,11 +76,11 @@ export const stack: StackGroup[] = [
       "Arch Linux",
       "i3",
       "Neovim",
-      "Windows 11",
     ],
   },
 ];
 
+// A headline is the one line shown while an entry is closed.
 export const experience = [
   {
     role: "Software Development Engineer",
@@ -103,6 +103,7 @@ export const experience = [
     logo: "/logos/lpu.png",
     location: "Jalandhar, India",
     period: "Aug 2025 - Mar 2026",
+    headline: "Built the whole frontend of LPU Live, used by 40,000+ people in its first month.",
     points: [
       "Rebuilt LPU Live (lpulive.lpu.in), the campus real-time chat app, with Mayank Kumar Gupta. I built the complete Next.js frontend, and 40,000+ students and staff used it within a month of launch.",
       "Deployed and ran it on bare-metal Linux servers with Docker, Nginx and self-hosted object storage.",
@@ -115,6 +116,7 @@ export const experience = [
     logo: "/logos/gradglobe.png",
     location: "Remote",
     period: "Jul 2025 - Jan 2026",
+    headline: "Built and launched the full website for a study-abroad consultancy.",
     points: [
       "Built and launched the full website for a study-abroad consultancy: Next.js frontend, Django backend, student registration flow, and the build and deploy pipeline.",
       "Kept shipping features and fixes after launch as the client needed them.",
@@ -151,16 +153,17 @@ export const education = {
   period: "2023 - 2027",
 };
 
-// The ones with a note are the "side quests" on the home page.
+// The "side quests" on the home page, and the highlights on the resume.
 export const highlights = [
-  {
-    title: "Rebuilt LPU Live",
-    detail: "Campus chat app used by 40,000+ students and staff.",
-  },
   {
     title: "Top 7 of 150 teams",
     detail: "Byte-Bash Hackathon, Lovely Professional University.",
     note: "143 teams later",
+  },
+  {
+    title: "Top 10 of 134 teams",
+    detail: "GearUp Season 3, LPU's internal round for Smart India Hackathon 2024.",
+    note: "36 hours. worth it",
   },
   {
     title: "CTF mentor & moderator",
@@ -176,5 +179,24 @@ export const highlights = [
     title: "Second runner-up, debate",
     detail: "Department of Literature and Speaking Skills, LPU.",
     note: "still arguing about this one",
+  },
+];
+
+// Picked by hand, because the newest ones are rarely the most interesting.
+export const pullRequests = [
+  {
+    title: "Reconnects, a stall watchdog and one-line installers",
+    repository: "ayushshukla8920/autoRDP",
+    number: 1,
+  },
+  {
+    title: "Responsive pages and a tidier sitemap for search",
+    repository: "bewithsnehasish/GradGlobe",
+    number: 6,
+  },
+  {
+    title: "An endpoint that lists a user's passkeys",
+    repository: "Ba3a-G/UniAuth",
+    number: 3,
   },
 ];

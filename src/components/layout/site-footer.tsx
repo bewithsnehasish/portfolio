@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { site } from "@/lib/data/profile";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { DitherWordmark } from "@/components/layout/dither-wordmark";
@@ -11,18 +12,24 @@ const elsewhere = [
   { href: site.x, label: "x" },
 ];
 
-export function SiteFooter() {
+async function currentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
+
+export async function SiteFooter() {
   return (
     <footer className="relative bg-paper print:hidden">
       <div className="mx-auto w-full max-w-[860px] px-5 pt-8 sm:px-7">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-note text-[26px] leading-none text-muted">bewithsnehasish</span>
-          <span className="font-mono text-[11px] text-muted">© 2026 {site.name}</span>
+          <span className="font-mono text-[12px] text-muted">© {await currentYear()} {site.name}</span>
           <span className="sm:ml-auto">
             <VimLine />
           </span>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-muted">
+        <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px] text-muted">
           <span className="inline-flex items-center gap-1.5">
             email <CopyEmail email={site.email} />
           </span>

@@ -1,16 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "@/lib/data/projects";
-import { ProjectCard, projectLink } from "@/components/ui/project-card";
+import { ProjectCard, ProjectLink } from "@/components/ui/project-card";
 import { ArrowLeft, ArrowRight, GitHub, Globe } from "@/components/ui/icons";
 
 // One project takes the center stage at a time while the rest fill the grid.
 // It only changes when the visitor asks, so nothing moves under their pointer.
 // The featured project leaves its grid slot and the previous one re-enters it,
 // so a single card swaps per step and the layout never shifts.
-export function ProjectShowcase({ projects }: { projects: Project[] }) {
+export function ProjectShowcase({ projects, archived }: { projects: Project[]; archived: string[] }) {
   const [active, setActive] = useState(0);
   const count = projects.length;
   const current = projects[active];
@@ -29,9 +30,9 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
       >
         <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line sm:aspect-[16/8]">
           {projects.map((p, i) => (
-            <a
+            <ProjectLink
               key={p.slug}
-              {...projectLink(p)}
+              project={p}
               inert={i !== active}
               className={`absolute inset-0 block transition-opacity ease-out ${
                 i === active
@@ -54,9 +55,9 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
                   {p.title}
                 </span>
               )}
-            </a>
+            </ProjectLink>
           ))}
-          <span className="absolute top-4 left-4 border border-white/15 bg-black/55 px-2 py-1 font-mono text-[10px] tracking-wider text-white/85 backdrop-blur-sm">
+          <span className="absolute top-3 right-3 border sm:top-4 sm:right-auto sm:left-4 border-white/15 bg-black/55 px-2 py-1 font-mono text-[12px] tracking-wider text-white/85 backdrop-blur-sm">
             {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </span>
         </div>
@@ -67,11 +68,11 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
               <h3 className="font-display text-[26px] leading-none tracking-tight sm:text-[30px]">
                 {current.title}
               </h3>
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+              <span className="font-mono text-[12px] uppercase tracking-wider text-muted">
                 {current.year} · {current.tagline}
               </span>
             </div>
-            <p className="mt-3 min-h-[4.5rem] max-w-2xl text-[13.5px] leading-6 text-muted">
+            <p className="mt-3 min-h-24 max-w-2xl sm:min-h-12 text-[13.5px] leading-6 text-muted">
               {current.description}
             </p>
           </div>
@@ -148,6 +149,24 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
             <ProjectCard project={p} />
           </div>
         ))}
+        <Link
+          href="/projects"
+          className="group flex flex-col rounded-md border border-dashed border-line-strong p-5 transition-colors duration-300 hover:border-accent hover:bg-surface"
+        >
+          <span className="font-note text-[22px] leading-tight text-accent">
+            a plant shop, a chatbot, some dotfiles
+          </span>
+          <span className="mt-4 font-mono text-[12px] leading-7 text-muted transition-colors group-hover:text-ink">
+            {archived.map((title) => (
+              <span key={title} className="block">
+                {title}
+              </span>
+            ))}
+          </span>
+          <span className="mt-auto inline-flex items-center gap-3 pt-6 font-display text-[30px] leading-none tracking-tight">
+            Everything else <ArrowRight className="size-4 text-muted" />
+          </span>
+        </Link>
       </div>
     </div>
   );

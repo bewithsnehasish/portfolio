@@ -1,5 +1,6 @@
 // Project entries, featured first in the order shown on the home page.
 // Covers live in public/projects; without one the card draws a typographic cover.
+// Descriptions are shown whole, so keep them under 150 characters.
 
 export type Project = {
   slug: string;
@@ -8,6 +9,7 @@ export type Project = {
   description: string;
   stack: string[];
   year: string;
+  page?: string; // its own page on this site
   live?: string;
   repo?: string;
   cover?: string;
@@ -21,12 +23,13 @@ export const projects: Project[] = [
     title: "LPU Live",
     tagline: "Real-time campus chat for Lovely Professional University",
     description:
-      "The campus chat app for LPU. Mayank Kumar Gupta and I rebuilt it in collaboration with EDU Revolution, and I made the whole frontend. 40,000+ students and staff used it within a month of launch.",
+      "The campus chat app, rebuilt with Mayank Kumar Gupta. I made the whole frontend, and 40,000+ students and staff used it within a month.",
     stack: ["Next.js", "Real-time"],
     year: "2025",
+    page: "/projects/lpu-live",
     live: "https://lpulive.lpu.in/",
-    cover: "/projects/lpu-live.webp",
-    coverAlt: "LPU Live sign-in screen in a browser window",
+    cover: "/projects/lpu-live-card.webp",
+    coverAlt: "LPU Live, real-time campus chat",
     featured: true,
   },
   {
@@ -34,7 +37,7 @@ export const projects: Project[] = [
     title: "GradGlobe",
     tagline: "Study-abroad matching, with an AI agent",
     description:
-      "A study-abroad platform that matches students to universities, courses and scholarships from 500+ partner universities. A plain-English AI agent turns a student's situation into eligible programmes.",
+      "Matches students to universities, courses and scholarships. An AI agent turns a plain-English situation into programmes they are eligible for.",
     stack: ["Next.js", "TypeScript", "AI"],
     year: "2025",
     live: "https://gradglobe.org/",
@@ -48,47 +51,47 @@ export const projects: Project[] = [
     title: "PaddleLift",
     tagline: "Solutions for startups",
     description:
-      "A platform for startups and enterprises built on Next.js. I focused on performance and on a markdown-to-text preview that lets recruiters format job descriptions live, with local persistence for saved jobs.",
+      "A site and job board for startups. I worked on speed and built the live preview recruiters use to format their job descriptions.",
     stack: ["Next.js", "React", "shadcn/ui", "Tailwind CSS"],
     year: "2024",
     live: "https://paddlelift.com/",
-    cover: "/projects/paddlelift.webp",
-    coverAlt: "PaddleLift website homepage",
+    cover: "/projects/paddlelift-card.webp",
+    coverAlt: "PaddleLift, with a job description turning from markdown into a formatted post",
     featured: true,
   },
   {
     slug: "hamara-basket-bazaar",
     title: "Hamara Basket Bazaar",
-    tagline: "Quick-commerce grocery app, shipped on Android",
+    tagline: "Android grocery app, built with GetSetDeployed",
     description:
-      "A grocery delivery app live on Google Play (4.2★, 1K+ downloads): OTP login, a categorised catalogue, real-time delivery tracking, cart and checkout, and cash on delivery. Built through GetSetDeployed with a Capacitor mobile shell.",
+      "Groceries on Google Play, with OTP login, live delivery tracking and cash on delivery. Rated 4.2★, with 1K+ downloads.",
     stack: ["React", "TypeScript", "Capacitor", "Android"],
     year: "2026",
     live: "https://play.google.com/store/apps/details?id=com.getsetdeployed.com",
-    cover: "/projects/hamara-basket-bazaar-2.webp",
-    coverAlt: "Hamara Basket Bazaar - food delivery app",
-    featured: true,
-  },
-  {
-    slug: "manavta-nursery",
-    title: "Manavta Nursery",
-    tagline: "Plant marketplace, no longer online",
-    description:
-      "A marketplace for a plant nursery with React and RESTful APIs. Product browsing, local cart state and an admin-friendly catalogue, with caching and localStorage to keep reloads instant.",
-    stack: ["React", "REST APIs", "Tailwind CSS", "shadcn/ui"],
-    year: "2024",
-    cover: "/projects/manavta-nursery.webp",
-    coverAlt: "Manavta Nursery marketplace homepage",
+    cover: "/projects/hamara-basket-bazaar-card.webp",
+    coverAlt: "Hamara Basket Bazaar, a grocery delivery app on two phones",
     featured: true,
   },
 
   // Archive
   {
+    slug: "manavta-nursery",
+    title: "Manavta Nursery",
+    tagline: "Plant marketplace, no longer online",
+    description:
+      "An online shop for a plant nursery, with browsing, a cart and an admin-friendly catalogue. Caching kept reloads instant.",
+    stack: ["React", "REST APIs", "Tailwind CSS", "shadcn/ui"],
+    year: "2024",
+    cover: "/projects/manavta-nursery.webp",
+    coverAlt: "Manavta Nursery marketplace homepage",
+    featured: false,
+  },
+  {
     slug: "emerging-india",
     title: "Emerging India",
     tagline: "Website for an NGO",
     description:
-      "A site for a non-profit, built with EJS and Supabase. I added lazy loading across the site, a carousel that transitions without delays, and an automatic certificate generator for members.",
+      "A site for a non-profit. I added lazy loading, a smooth carousel and automatic certificates for its members.",
     stack: ["HTML5", "EJS", "Tailwind CSS", "Supabase"],
     year: "2024",
     repo: "https://github.com/bewithsnehasish/EMERGING_INDIA_WEBSITE",
