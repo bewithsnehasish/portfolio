@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2027-01-01",
-  "totalContributions": 227,
+  "fetchedAt": "2027-01-02",
+  "totalContributions": 230,
   "months": [
     {
       "name": "Dec",
@@ -1640,51 +1640,11 @@
       {
         "date": "2027-01-01",
         "count": 0
+      },
+      {
+        "date": "2027-01-02",
+        "count": 3
       }
     ]
-  ],
-  "pullRequests": [
-    {
-      "number": 1,
-      "title": "Restructure to src/ layout, add binaries, releases, and reliability f…",
-      "repository": "ayushshukla8920/autoRDP",
-      "url": "https://github.com/ayushshukla8920/autoRDP/pull/1",
-      "state": "merged"
-    },
-    {
-      "number": 13,
-      "title": "Reorder routes for jwks and api endpoints",
-      "repository": "Ba3a-G/UniAuth",
-      "url": "https://github.com/Ba3a-G/UniAuth/pull/13",
-      "state": "merged"
-    },
-    {
-      "number": 3,
-      "title": "feat: passkeys for user",
-      "repository": "Ba3a-G/UniAuth",
-      "url": "https://github.com/Ba3a-G/UniAuth/pull/3",
-      "state": "merged"
-    },
-    {
-      "number": 7,
-      "title": "Updated the Latest updates with latest sitemap and latest and info",
-      "repository": "bewithsnehasish/GradGlobe",
-      "url": "https://github.com/bewithsnehasish/GradGlobe/pull/7",
-      "state": "merged"
-    },
-    {
-      "number": 6,
-      "title": "UI Responsiveness & SEO Enhancements Update",
-      "repository": "bewithsnehasish/GradGlobe",
-      "url": "https://github.com/bewithsnehasish/GradGlobe/pull/6",
-      "state": "merged"
-    },
-    {
-      "number": 13,
-      "title": "Update install.sh with the Github API Url",
-      "repository": "Ba3a-G/LPU-Wireless-Autologin",
-      "url": "https://github.com/Ba3a-G/LPU-Wireless-Autologin/pull/13",
-      "state": "merged"
-    }
   ]
 }
